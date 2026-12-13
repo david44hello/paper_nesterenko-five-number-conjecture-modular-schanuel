@@ -3,14 +3,20 @@
 \usepackage[T1]{fontenc}
 \usepackage{lmodern}
 \usepackage{microtype}
-\usepackage{amsmath,amssymb,amsthm,booktabs,array,graphicx}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,graphicx,capt-of}
 \usepackage[margin=1in]{geometry}
+\renewcommand{\topfraction}{0.95}
+\renewcommand{\bottomfraction}{0.95}
+\renewcommand{\textfraction}{0.05}
+\renewcommand{\floatpagefraction}{0.80}
+\setcounter{topnumber}{4}
+\setcounter{totalnumber}{4}
 \usepackage{tikz}
 \usetikzlibrary{patterns,shapes.geometric,arrows.meta,positioning}
 \usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black]{hyperref}
 
 \hypersetup{
-  pdftitle={Nesterenko's (2001) Five-Number Conjecture Is True: One-Point Modular Schanuel and Transcendence of Zeros of Ramanujan's Weight-Two Eisenstein Series},
+  pdftitle={Nesterenko's (2001) Four-of-Five Conjecture Is True, and in Fact Five of Six with pi},
   pdfauthor={Dave Goel}
 }
 
@@ -52,7 +58,7 @@
 \newcommand{\Ga}{\mathbb{G}_a}
 \newcommand{\cbr}{,\allowbreak\,}
 
-\title[Nesterenko's Five-Number Conjecture and Modular Schanuel]{Nesterenko's (2001) Five-Number Conjecture Is True: One-Point Modular Schanuel and Transcendence of Zeros of Ramanujan's Weight-Two Eisenstein Series}
+\title[Nesterenko's Four-of-Five Conjecture Is True, and Five of Six with $\pi$]{Nesterenko's (2001) Four-of-Five Conjecture Is True, and in Fact Five of Six with $\pi$}
 \author{Dave Goel}
 \subjclass[2020]{Primary 11J85; Secondary 11J91, 11F03, 14D07}
 \keywords{Nesterenko's five-number conjecture, modular Schanuel conjecture, Eisenstein series, zeros of $E_2$, algebraic independence, period monodromy}
@@ -87,7 +93,7 @@ Five years later, in his 2001 monograph contribution~\cite[Ch.~3, \S1, Conjectur
 \]
 Two closely intertwined problems emerged alongside Nesterenko's conjecture. On the differential-modular side, Broudy and Eterovi\'c~\cite[Conjecture~3.2]{BE23} and Eterovi\'c~\cite[Conjecture~2.3]{Ete25} formulated the Modular Schanuel Conjecture with Derivatives (MSCD), whose one-point case predicts $\trdeg_{\Qbar}\Qbar(\tau\cbr j(\tau)\cbr j'(\tau)\cbr j''(\tau)) \ge 3$ for every non-CM $\tau \in \HH$, strengthening earlier modularity predictions discussed by Diaz~\cite{Dia00} and Waldschmidt~\cite[\S3.3]{Wal04} (see also Aslanyan~\cite{Asl26}, who proved modular existential closedness while treating modular Schanuel as open).
 
-\begin{figure}[t]
+\begin{figure}[!p]
 \centering
 \resizebox{\textwidth}{!}{\begin{tikzpicture}[
     >=Latex,
@@ -106,7 +112,7 @@ Two closely intertwined problems emerged alongside Nesterenko's conjecture. On t
 \def\ux{1.72}
 \def\xmax{6.65}
 
-\begin{scope}[shift={(-3.55, 12.48)}]
+\begin{scope}[shift={(-3.55, 11.21)}]
   \node[anchor=west, inner sep=0pt, minimum width=0.36cm, minimum height=0.26cm, prior] (sw1) at (0.00, 0.00) {};
   \node[anchor=west, right=0.10cm of sw1, font=\scriptsize, inner sep=1pt] (leg1) {Proved before};
 
@@ -123,7 +129,7 @@ Two closely intertwined problems emerged alongside Nesterenko's conjecture. On t
   \node[anchor=west, right=0.12cm of sw5, font=\scriptsize\bfseries, inner sep=1pt] (leg5) {Exact $=5$};
 \end{scope}
 
-\begin{scope}[yshift=6.72cm]
+\begin{scope}[yshift=5.45cm]
   \node[anchor=west, font=\bfseries\normalsize] at (-3.75, 4.92)
     {(A) BEFORE \normalfont\footnotesize (Nesterenko~\cite{Nes96}: $\ge 3$, sharp at CM points; higher non-CM bounds open for 30 years)};
 
@@ -242,6 +248,30 @@ Two closely intertwined problems emerged alongside Nesterenko's conjecture. On t
 \end{tikzpicture}}
 \caption{Before-and-after uniform transcendence-degree lower bounds on four canonical non-CM modular fields. Nesterenko's 1996 lower bound $\ge 3$ (pale green, sharp on CM points) left higher non-CM bounds open for thirty years; Theorem~\ref{thm:main} raises the general six-generator bound to $\ge 5$ (attained on the five-generator specializations below) and collapses the open gap completely on all three five-generator families (Corollaries~\ref{cor:alg-tau}, \ref{cor:alg-q}, and~\ref{cor:e2-zeros}).}
 \label{fig:landscape}
+
+\vspace{0.5em}
+\captionof{table}{Previous state of knowledge versus the theorems proved in this paper (building on the December 2026 preprints~\cite{OAI-Mon26,OAI-Sch26}).}
+\label{tab:before-after}
+\vspace{0.2em}
+\footnotesize
+\renewcommand{\arraystretch}{1.08}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.46\textwidth}>{\raggedright\arraybackslash}p{0.49\textwidth}@{}}
+\toprule
+\textbf{Best result before this paper} & \textbf{New result in this paper} \\
+\midrule
+Nesterenko~\cite{Nes96}: $\trdeg_{\Q}\Q(q, E_2(\tau), E_4(\tau), E_6(\tau)) \ge 3$ for all $\tau \in \HH$ (sharp at CM points); Nesterenko's five-number conjecture~\cite{Nes01,Wal04} ($\ge 4$), one-point MSCD~\cite{BE23,Ete25} ($\ge 3$), and Sebbar's arbitrary-lattice bound~\cite{Seb26} ($\ge 4$) all open &
+\textbf{Theorem~\ref{thm:main} \& Corollary~\ref{cor:eterovic-nesterenko-sebbar}:} $\trdeg_{\Qbar}\Qbar(q, \tau, \pi, E_2(\tau), E_4(\tau), E_6(\tau)) \ge 5$ for every non-CM $\tau \in \HH$, proving Nesterenko's five-number conjecture ($\ge 4$), one-point MSCD ($\ge 3$), and Sebbar's sharp arbitrary-lattice bound ($\ge 4$) \\
+\addlinespace[2pt]
+Non-CM algebraic $\tau \in \Qbar \cap \HH$: only $\trdeg \ge 3$ from Nesterenko~\cite{Nes96} &
+\textbf{Corollary~\ref{cor:alg-tau}:} Full five-fold algebraic independence of $e^{2\pi i \tau}, \pi, E_2(\tau), E_4(\tau), E_6(\tau)$ (equivalently $e^{2\pi i \tau}, \pi, j(\tau), j'(\tau), j''(\tau)$), settling~\cite[Conjecture~12.1]{Seb26} ($[\eta_1:\eta_2] \notin \PP^1(\Qbar)$) \\
+\addlinespace[2pt]
+Algebraic nome $0 < |q| < 1$: Mahler--Manin~\cite{BDGP96} ($j(q) \notin \Qbar$) and Nesterenko~\cite{Nes96} ($\trdeg \ge 3$) &
+\textbf{Corollary~\ref{cor:alg-q}:} Full five-fold algebraic independence of $\pi, \log q, E_2(q), E_4(q), E_6(q)$ (equivalently $\pi, \log q, j(q), j'(q), j''(q)$; primes denote $\tau$-derivatives) \\
+\addlinespace[2pt]
+Transcendence of any zero $\rho$ of $E_2$ and transcendence of $\tau$ for $[\eta_1:\eta_2] \in \PP^1(\Q)$ (\cite[Conjecture~3.2]{Seb26}) open; independence of $(\rho, j(\rho), j'(\rho))$ deduced in~\cite[Theorem~6.5]{Seb26} only under Eterovi\'c's conjecture &
+\textbf{Corollary~\ref{cor:e2-zeros}:} Every zero $\rho$ of $E_2$ is non-CM, transcendental, and $(\rho, e^{2\pi i \rho}, \pi, E_4(\rho), E_6(\rho))$ (equivalently $\rho, e^{2\pi i \rho}, \pi, j(\rho), j'(\rho)$) are algebraically independent; settles~\cite[Conjecture~3.2]{Seb26} \\
+\bottomrule
+\end{tabular}
 \end{figure}
 
 On the quasi-modular side, although Ramanujan's weight-two Eisenstein series $E_2$ has infinitely many $\SL_2(\Z)$-inequivalent zeros in $\HH$---precisely one simple zero inside each Ford circle and none in the standard fundamental domain~\cite{EBS10} (see~\cite[Theorem~1.1]{IJT14} and~\cite[Theorem~3.1]{WY14})---even the transcendence of a single zero $\rho$ of $E_2$ remained open. For an oriented lattice $\Lambda = \Z\omega_1 + \Z\omega_2$ with period ratio $\tau = \omega_2/\omega_1 \in \HH$ and Weierstrass quasi-periods $(\eta_1, \eta_2)$, Sebbar~\cite{Seb26} showed that transcendence of every $E_2$-zero is equivalent to the assertion that no algebraic $\tau \in \Qbar \cap \HH$ admits a rational quasi-period ratio $[\eta_1 : \eta_2] \in \PP^1(\Q)$ (\cite[Conjecture~3.2]{Seb26}; cf.~\cite{SK21}). Sebbar also showed that for a hypothetical algebraic non-CM $\tau \in \Qbar \cap \HH$ with finite algebraic quasi-period ratio $\eta_2/\eta_1 \in \Qbar$ (in particular, a hypothetical algebraic zero of $E_2$ after an $\SL_2(\Z)$-basis change), for the natural analytic-subgroup homomorphism into $\Ga^2 \times E$, the required numerical inequality $4 \ge 12$ in Waldschmidt's criterion fails (\cite[\S14, Proposition~14.1]{Seb26}); he further formulated the algebraic quasi-period ratio conjecture $[\eta_1 : \eta_2] \notin \PP^1(\Qbar)$ for non-CM $\tau \in \Qbar \cap \HH$ (\cite[Conjecture~12.1]{Seb26}) and the sharp arbitrary-lattice bound $\trdeg_{\Qbar}\Qbar(\tau\cbr q\cbr j(\tau)\cbr \omega_1\cbr \omega_2\cbr \eta_1\cbr \eta_2) \ge 4$ (\cite[Conjecture~13.2]{Seb26}; cf.~\cite{Dia00,Fon23}).
@@ -279,32 +309,7 @@ Theorem~\ref{thm:main} settles five classical and recent transcendence problems 
 \item \emph{Zeros of $E_2$ and rational quasi-period ratios (Corollary~\ref{cor:e2-zeros}).} Every zero $\rho \in \HH$ of $E_2(\rho) = 0$ is non-CM and transcendental, and the five numbers $\rho, e^{2\pi i \rho}, \pi, E_4(\rho), E_6(\rho)$ (equivalently $\rho, e^{2\pi i \rho}, \pi, j(\rho), j'(\rho)$) are algebraically independent over $\Qbar$, confirming sharpness of Sebbar's Conjecture~13.2 at $\Lambda_\rho = \Z + \Z\rho$. Moreover, no algebraic $\tau \in \Qbar \cap \HH$ admits a rational quasi-period ratio $[\eta_1 : \eta_2] \in \PP^1(\Q)$, settling~\cite[Conjecture~3.2]{Seb26}.
 \end{enumerate}
 
-Table~\ref{tab:before-after} summarizes the state of knowledge before and after the present paper, matching the four-row comparison in Figure~\ref{fig:landscape}.
-
-\begin{table}[ht]
-\centering
-\caption{Previous state of knowledge versus the theorems proved in this paper (building on the December 2026 preprints~\cite{OAI-Mon26,OAI-Sch26}).}
-\label{tab:before-after}
-\small
-\renewcommand{\arraystretch}{1.22}
-\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.46\textwidth}>{\raggedright\arraybackslash}p{0.49\textwidth}@{}}
-\toprule
-\textbf{Best result before this paper} & \textbf{New result in this paper} \\
-\midrule
-Nesterenko~\cite{Nes96}: $\trdeg_{\Q}\Q(q, E_2(\tau), E_4(\tau), E_6(\tau)) \ge 3$ for all $\tau \in \HH$ (sharp at CM points); Nesterenko's five-number conjecture~\cite{Nes01,Wal04} ($\ge 4$), one-point MSCD~\cite{BE23,Ete25} ($\ge 3$), and Sebbar's arbitrary-lattice bound~\cite{Seb26} ($\ge 4$) all open &
-\textbf{Theorem~\ref{thm:main} \& Corollary~\ref{cor:eterovic-nesterenko-sebbar}:} $\trdeg_{\Qbar}\Qbar(q, \tau, \pi, E_2(\tau), E_4(\tau), E_6(\tau)) \ge 5$ for every non-CM $\tau \in \HH$, proving Nesterenko's five-number conjecture ($\ge 4$), one-point MSCD ($\ge 3$), and Sebbar's sharp arbitrary-lattice bound ($\ge 4$) \\
-\addlinespace[4pt]
-Non-CM algebraic $\tau \in \Qbar \cap \HH$: only $\trdeg \ge 3$ from Nesterenko~\cite{Nes96} &
-\textbf{Corollary~\ref{cor:alg-tau}:} Full five-fold algebraic independence of $e^{2\pi i \tau}, \pi, E_2(\tau), E_4(\tau), E_6(\tau)$ (equivalently $e^{2\pi i \tau}, \pi, j(\tau), j'(\tau), j''(\tau)$), settling~\cite[Conjecture~12.1]{Seb26} ($[\eta_1:\eta_2] \notin \PP^1(\Qbar)$) \\
-\addlinespace[4pt]
-Algebraic nome $0 < |q| < 1$: Mahler--Manin~\cite{BDGP96} ($j(q) \notin \Qbar$) and Nesterenko~\cite{Nes96} ($\trdeg \ge 3$) &
-\textbf{Corollary~\ref{cor:alg-q}:} Full five-fold algebraic independence of $\pi, \log q, E_2(q), E_4(q), E_6(q)$ (equivalently $\pi, \log q, j(q), j'(q), j''(q)$; primes denote $\tau$-derivatives) \\
-\addlinespace[4pt]
-Transcendence of any zero $\rho$ of $E_2$ and transcendence of $\tau$ for $[\eta_1:\eta_2] \in \PP^1(\Q)$ (\cite[Conjecture~3.2]{Seb26}) open; independence of $(\rho, j(\rho), j'(\rho))$ deduced in~\cite[Theorem~6.5]{Seb26} only under Eterovi\'c's conjecture &
-\textbf{Corollary~\ref{cor:e2-zeros}:} Every zero $\rho$ of $E_2$ is non-CM, transcendental, and $(\rho, e^{2\pi i \rho}, \pi, E_4(\rho), E_6(\rho))$ (equivalently $\rho, e^{2\pi i \rho}, \pi, j(\rho), j'(\rho)$) are algebraically independent; settles~\cite[Conjecture~3.2]{Seb26} \\
-\bottomrule
-\end{tabular}
-\end{table}
+Table~\ref{tab:before-after} (on page~2, directly beneath Figure~\ref{fig:landscape}) summarizes the state of knowledge before and after the present paper, matching the four-row comparison in Figure~\ref{fig:landscape}.
 
 \subsection{Method, dependency profile, and organization}\label{subsec:method}
 
