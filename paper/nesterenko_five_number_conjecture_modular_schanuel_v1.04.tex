@@ -1,0 +1,1071 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,graphicx}
+\usepackage[margin=1in]{geometry}
+\usepackage{tikz}
+\usetikzlibrary{patterns,shapes.geometric,arrows.meta,positioning}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black]{hyperref}
+
+\hypersetup{
+  pdftitle={Nesterenko's (2001) Five-Number Conjecture Is True: One-Point Modular Schanuel and Transcendence of Zeros of Ramanujan's Weight-Two Eisenstein Series},
+  pdfauthor={Dave Goel}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheoremstyle{breakthm}{8pt}{8pt}{\itshape}{}{\bfseries}{.}{\newline}{}
+\theoremstyle{breakthm}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{question}[theorem]{Open Question}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\DeclareMathOperator{\trdeg}{trdeg}
+\DeclareMathOperator{\rk}{rk}
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\Sym}{Sym}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\SL}{SL}
+\DeclareMathOperator{\Gal}{Gal}
+\DeclareMathOperator{\pr}{pr}
+\DeclareMathOperator{\dR}{dR}
+\DeclareMathOperator{\tor}{tor}
+\DeclareMathOperator{\std}{std}
+\DeclareMathOperator{\arith}{arith}
+\DeclareMathOperator{\Zar}{Zar}
+\DeclareMathOperator{\Impart}{Im}
+
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Qbar}{\overline{\mathbb{Q}}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\HH}{\mathbb{H}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\Gm}{\mathbb{G}_m}
+\newcommand{\Ga}{\mathbb{G}_a}
+\newcommand{\cbr}{,\allowbreak\,}
+
+\title[Nesterenko's Five-Number Conjecture and Modular Schanuel]{Nesterenko's (2001) Five-Number Conjecture Is True: One-Point Modular Schanuel and Transcendence of Zeros of Ramanujan's Weight-Two Eisenstein Series}
+\author{Dave Goel}
+\subjclass[2020]{Primary 11J85; Secondary 11J91, 11F03, 14D07}
+\keywords{Nesterenko's five-number conjecture, modular Schanuel conjecture, Eisenstein series, zeros of $E_2$, algebraic independence, period monodromy}
+
+\begin{document}
+
+\maketitle
+
+\begin{center}
+\vspace{-1.2\baselineskip}
+\footnotesize First version: December 12, 2026. This version: December 12, 2026.
+\end{center}
+\vspace{0.5\baselineskip}
+
+\begin{abstract}
+We prove Nesterenko's (2001) five-number conjecture, the one-point modular Schanuel conjecture with derivatives, and the transcendence of every zero of Ramanujan's weight-two Eisenstein series. Building on the December 2026 period-monodromy and Kummer-image preprints of OpenAI together with Serre's open image theorem and Legendre $\Gamma(2)$ monodromy, we show that for every non-CM point $\tau$ in the upper half-plane $\HH$ with nome $q = e^{2\pi i \tau}$, the field $\Qbar(q, \tau, \pi, E_2(\tau), E_4(\tau), E_6(\tau)) = \Qbar(q, \tau, \pi, j(\tau), j'(\tau), j''(\tau))$ has transcendence degree at least $5$ over $\Qbar$. This yields five-fold algebraic independence at every zero of $E_2$, every non-CM algebraic point $\tau$, and every algebraic nome $q$, and settles Sebbar's quasi-period ratio and sharp arbitrary-lattice conjectures. The proof operates entirely inside the single fixed five-dimensional group $\GL_2 \ltimes_{\det} \Ga$ via $2$-adic monodromy surjectivity and a uniform jet-filtration bound.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+In 1996, Nesterenko~\cite{Nes96} proved that for every complex number $\tau$ in the upper half-plane $\HH = \{z \in \C : \Impart z > 0\}$ with nome $q = e^{2\pi i \tau}$, at least three of the four numbers $q, E_2(\tau), E_4(\tau), E_6(\tau)$ are algebraically independent over $\Q$, where
+\begin{align*}
+E_2(\tau) &= 1 - 24\sum_{n=1}^{\infty} \sigma_1(n) q^n, &
+E_4(\tau) &= 1 + 240\sum_{n=1}^{\infty} \sigma_3(n) q^n, &
+E_6(\tau) &= 1 - 504\sum_{n=1}^{\infty} \sigma_5(n) q^n
+\end{align*}
+are the normalized Eisenstein series of weights $2$, $4$, and $6$ (Ramanujan's $P, Q, R$). In the same year, Barr\'e-Sirieix, Diaz, Gramain, and Philibert~\cite{BDGP96} settled the Mahler--Manin conjecture by proving that the modular invariant $j(\tau) = 1728 E_4(\tau)^3 / (E_4(\tau)^3 - E_6(\tau)^2)$ (viewed as a function of $q = e^{2\pi i\tau}$) is transcendental whenever $q \in \Qbar$ satisfies $0 < |q| < 1$. Nesterenko's lower bound of $3$ is sharp at every complex multiplication (CM) point $\tau$ (that is, every imaginary quadratic $\tau \in \HH$), where $j(\tau)$ is algebraic and the associated elliptic curve has a two-dimensional Mumford--Tate group.
+
+Five years later, in his 2001 monograph contribution~\cite[Ch.~3, \S1, Conjecture~1.11]{Nes01}---highlighted in Waldschmidt's \emph{Open Diophantine Problems}~\cite[\S3.3, Conjecture~3.20]{Wal04}---Nesterenko conjectured that for every non-CM point $\tau \in \HH$, adjoining $\tau$ gives an enlarged field of transcendence degree over $\Q$ (equivalently over $\Qbar$) at least $4$:
+\[
+\trdeg_{\Qbar} \Qbar\bigl(\tau,\; q,\; E_2(\tau),\; E_4(\tau),\; E_6(\tau)\bigr) \ge 4.
+\]
+Two closely intertwined problems emerged alongside Nesterenko's conjecture. On the differential-modular side, Broudy and Eterovi\'c~\cite[Conjecture~3.2]{BE23} and Eterovi\'c~\cite[Conjecture~2.3]{Ete25} formulated the Modular Schanuel Conjecture with Derivatives (MSCD), whose one-point case predicts $\trdeg_{\Qbar}\Qbar(\tau\cbr j(\tau)\cbr j'(\tau)\cbr j''(\tau)) \ge 3$ for every non-CM $\tau \in \HH$, strengthening earlier modularity predictions discussed by Diaz~\cite{Dia00} and Waldschmidt~\cite[\S3.3]{Wal04} (see also Aslanyan~\cite{Asl26}, who proved modular existential closedness while treating modular Schanuel as open).
+
+\begin{figure}[t]
+\centering
+\resizebox{\textwidth}{!}{\begin{tikzpicture}[
+    >=Latex,
+    font=\small,
+    prior/.style={fill=green!14!teal!12, draw=green!42!black, line width=0.75pt},
+    newres/.style={fill=green!46!teal!88, draw=green!18!black, line width=1.15pt,
+      postaction={pattern=north east lines, pattern color=green!12!black!40}},
+    openbar/.style={fill=black!5, draw=black!48, dashed, line width=0.75pt},
+    imposs/.style={fill=red!20, draw=red!52!black, dash dot, line width=0.80pt,
+      postaction={pattern=north west lines, pattern color=red!55!black!72}},
+    gstar/.style={star, star points=5, star point ratio=2.25,
+      fill=green!72!lime!85!black, draw=black, line width=0.80pt, inner sep=2.15pt},
+    gstarhalo/.style={star, star points=5, star point ratio=2.25,
+      fill=white, draw=white, line width=1.6pt, inner sep=2.65pt}
+]
+\def\ux{1.72}
+\def\xmax{6.65}
+
+\begin{scope}[shift={(-3.55, 12.48)}]
+  \node[anchor=west, inner sep=0pt, minimum width=0.36cm, minimum height=0.26cm, prior] (sw1) at (0.00, 0.00) {};
+  \node[anchor=west, right=0.10cm of sw1, font=\scriptsize, inner sep=1pt] (leg1) {Proved before};
+
+  \node[anchor=west, right=0.68cm of leg1, inner sep=0pt, minimum width=0.36cm, minimum height=0.26cm, newres] (sw2) {};
+  \node[anchor=west, right=0.10cm of sw2, font=\scriptsize\bfseries, text=green!28!black, inner sep=1pt] (leg2) {NEW (this paper)};
+
+  \node[anchor=west, right=0.68cm of leg2, inner sep=0pt, minimum width=0.36cm, minimum height=0.26cm, openbar] (sw3) {};
+  \node[anchor=west, right=0.10cm of sw3, font=\scriptsize, inner sep=1pt] (leg3) {Open / unknown};
+
+  \node[anchor=west, right=0.68cm of leg3, inner sep=0pt, minimum width=0.36cm, minimum height=0.26cm, imposs] (sw4) {};
+  \node[anchor=west, right=0.10cm of sw4, font=\scriptsize, text=red!55!black, inner sep=1pt] (leg4) {Impossible ($>\#$ gens)};
+
+  \node[right=0.76cm of leg4, gstar, inner sep=1.70pt] (sw5) {};
+  \node[anchor=west, right=0.12cm of sw5, font=\scriptsize\bfseries, inner sep=1pt] (leg5) {Exact $=5$};
+\end{scope}
+
+\begin{scope}[yshift=6.72cm]
+  \node[anchor=west, font=\bfseries\normalsize] at (-3.75, 4.92)
+    {(A) BEFORE \normalfont\footnotesize (Nesterenko~\cite{Nes96}: $\ge 3$, sharp at CM points; higher non-CM bounds open for 30 years)};
+
+  \foreach \k in {1,2,3,4,5,6} {
+    \draw[black!15, thin] ({\k*\ux}, 0.05) -- ({\k*\ux}, 4.02);
+  }
+  \draw[black!72, densely dashed, line width=0.95pt] ({3*\ux}, 0.00) -- ({3*\ux}, 4.10);
+  \draw[black!45, dotted, line width=0.90pt] ({5*\ux}, 0.00) -- ({5*\ux}, 4.10);
+  \node[anchor=south, font=\scriptsize\bfseries, text=black!75] at ({3*\ux}, 4.12) {$3$ (Nesterenko '96)};
+  \node[anchor=south, font=\scriptsize, text=black!58] at ({5*\ux}, 4.12) {$5$ (target)};
+
+  \node[anchor=east, align=right, font=\footnotesize] at (-0.18, 3.52)
+    {\textbf{General non-CM $\tau\in\mathbb{H}$}\\[-1pt]{\scriptsize $\overline{\mathbb{Q}}(q,\tau,\pi,E_2,E_4,E_6)$ (6 gens)}};
+  \filldraw[prior]   (0, 3.18) rectangle ({3*\ux}, 3.86);
+  \filldraw[openbar] ({3*\ux}, 3.18) rectangle ({6*\ux}, 3.86);
+  \filldraw[imposs]  ({6*\ux}, 3.18) rectangle ({\xmax*\ux}, 3.86);
+  \node[font=\scriptsize, text=green!28!black] at ({1.5*\ux}, 3.52) {Prior $\ge 3$ \cite{Nes96}};
+  \node[font=\scriptsize, text=black!72, fill=black!5, fill opacity=0.94, text opacity=1, inner sep=1pt] at ({4.5*\ux}, 3.52) {?\; Open ($3,4,5$, or $6$?)};
+  \node[font=\scriptsize\bfseries, text=red!55!black, fill=white, fill opacity=0.88, text opacity=1, rounded corners=1.2pt, inner sep=0.8pt] at ({6.325*\ux}, 3.52) {$>6$};
+
+  \node[anchor=east, align=right, font=\footnotesize] at (-0.18, 2.52)
+    {\textbf{Non-CM algebraic $\tau\in\overline{\mathbb{Q}}$}\\[-1pt]{\scriptsize $\overline{\mathbb{Q}}(q,\pi,E_2,E_4,E_6)$ (5 gens)}};
+  \filldraw[prior]   (0, 2.18) rectangle ({3*\ux}, 2.86);
+  \filldraw[openbar] ({3*\ux}, 2.18) rectangle ({5*\ux}, 2.86);
+  \filldraw[imposs]  ({5*\ux}, 2.18) rectangle ({\xmax*\ux}, 2.86);
+  \node[font=\scriptsize, text=green!28!black] at ({1.5*\ux}, 2.52) {Prior $\ge 3$ \cite{Nes96}};
+  \node[font=\scriptsize, text=black!72] at ({4.0*\ux}, 2.52) {?\; Open ($3,4$, or $5$?)};
+  \node[font=\scriptsize, text=red!55!black, fill=white, fill opacity=0.88, text opacity=1, rounded corners=1.2pt, inner sep=0.9pt] at ({5.825*\ux}, 2.52) {Impossible ($>5$)};
+
+  \node[anchor=east, align=right, font=\footnotesize] at (-0.18, 1.52)
+    {\textbf{Algebraic nome $q\in\overline{\mathbb{Q}}$}\\[-1pt]{\scriptsize $\overline{\mathbb{Q}}(\pi,\log q,E_2,E_4,E_6)$ (5 gens)}};
+  \filldraw[prior]   (0, 1.18) rectangle ({3*\ux}, 1.86);
+  \filldraw[openbar] ({3*\ux}, 1.18) rectangle ({5*\ux}, 1.86);
+  \filldraw[imposs]  ({5*\ux}, 1.18) rectangle ({\xmax*\ux}, 1.86);
+  \node[font=\scriptsize, text=green!28!black] at ({1.5*\ux}, 1.52) {Prior $\ge 3$ \cite{Nes96}};
+  \node[font=\scriptsize, text=black!72] at ({4.0*\ux}, 1.52) {?\; Open ($3,4$, or $5$?)};
+  \node[font=\scriptsize, text=red!55!black, fill=white, fill opacity=0.88, text opacity=1, rounded corners=1.2pt, inner sep=0.9pt] at ({5.825*\ux}, 1.52) {Impossible ($>5$)};
+
+  \node[anchor=east, align=right, font=\footnotesize] at (-0.18, 0.52)
+    {\textbf{Zero $\rho$ of $E_2(\rho)=0$}\\[-1pt]{\scriptsize $\overline{\mathbb{Q}}(\rho,e^{2\pi i\rho},\pi,E_4,E_6)$ (5 gens)}};
+  \filldraw[prior]   (0, 0.18) rectangle ({3*\ux}, 0.86);
+  \filldraw[openbar] ({3*\ux}, 0.18) rectangle ({5*\ux}, 0.86);
+  \filldraw[imposs]  ({5*\ux}, 0.18) rectangle ({\xmax*\ux}, 0.86);
+  \node[font=\scriptsize, text=green!28!black] at ({1.5*\ux}, 0.52) {Prior $\ge 3$ \cite{Nes96}};
+  \node[font=\scriptsize, text=black!72] at ({4.0*\ux}, 0.52) {?\; Open ($\rho\in\overline{\mathbb{Q}}$?~\cite{Seb26})};
+  \node[font=\scriptsize, text=red!55!black, fill=white, fill opacity=0.88, text opacity=1, rounded corners=1.2pt, inner sep=0.9pt] at ({5.825*\ux}, 0.52) {Impossible ($>5$)};
+\end{scope}
+
+\begin{scope}[yshift=0.0cm]
+  \node[anchor=west, font=\bfseries\normalsize] at (-3.75, 4.96)
+    {(B) AFTER \normalfont\footnotesize (This paper: \textcolor{green!28!black}{\bfseries $\operatorname{trdeg}\ge 5$ on all non-CM $\tau$ (Thm.~\ref{thm:main})} + \textcolor{green!28!black}{\bfseries exact $=5$ on all three 5-gen.\ families})};
+
+  \foreach \k in {1,2,3,4,5,6} {
+    \draw[black!15, thin] ({\k*\ux}, 0.00) -- ({\k*\ux}, 4.02);
+  }
+  \draw[black!55, densely dashed, line width=0.85pt] ({3*\ux}, -0.10) -- ({3*\ux}, 4.05);
+  \draw[green!28!black, line width=1.45pt] ({5*\ux}, -0.10) -- ({5*\ux}, 4.10);
+  \node[anchor=south, font=\scriptsize\bfseries, text=green!28!black] at ({5*\ux}, 4.14) {$5$ (NEW lower bound)};
+
+  \node[anchor=east, align=right, font=\footnotesize] at (-0.18, 3.52)
+    {\textbf{General non-CM $\tau\in\mathbb{H}$}\\[-1pt]{\scriptsize $\overline{\mathbb{Q}}(q,\tau,\pi,E_2,E_4,E_6)$ (6 gens)}};
+  \filldraw[prior]   (0, 3.18) rectangle ({3*\ux}, 3.86);
+  \filldraw[newres]  ({3*\ux}, 3.18) rectangle ({5*\ux}, 3.86);
+  \filldraw[openbar] ({5*\ux}, 3.18) rectangle ({6*\ux}, 3.86);
+  \filldraw[imposs]  ({6*\ux}, 3.18) rectangle ({\xmax*\ux}, 3.86);
+  \node[font=\scriptsize, text=green!28!black] at ({1.5*\ux}, 3.52) {Prior $\ge 3$ \cite{Nes96}};
+  \node[font=\scriptsize\bfseries, text=green!20!black, fill=white, fill opacity=0.96, text opacity=1, rounded corners=1.8pt, inner xsep=3.0pt, inner ysep=1.4pt] at ({4.0*\ux}, 3.52) {\hypersetup{linkcolor=green!20!black}$+2$ NEW (Thm.~\ref{thm:main})};
+  \node[font=\scriptsize, text=black!72] at ({5.5*\ux}, 3.52) {?\; ($5$ or $6$)};
+  \node[font=\scriptsize\bfseries, text=red!55!black, fill=white, fill opacity=0.88, text opacity=1, rounded corners=1.2pt, inner sep=0.8pt] at ({6.325*\ux}, 3.52) {$>6$};
+  \node[anchor=west, font=\scriptsize\bfseries, text=green!25!black] at ({\xmax*\ux + 0.16}, 3.52) {$\ge 5$ (sharp: $=5$ below)};
+
+  \node[anchor=east, align=right, font=\footnotesize] at (-0.18, 2.52)
+    {\textbf{Non-CM algebraic $\tau\in\overline{\mathbb{Q}}$}\\[-1pt]{\scriptsize $\overline{\mathbb{Q}}(q,\pi,E_2,E_4,E_6)$ (5 gens)}};
+  \filldraw[prior]  (0, 2.18) rectangle ({3*\ux}, 2.86);
+  \filldraw[newres] ({3*\ux}, 2.18) rectangle ({5*\ux}, 2.86);
+  \filldraw[imposs] ({5*\ux}, 2.18) rectangle ({\xmax*\ux}, 2.86);
+  \node[font=\scriptsize, text=green!28!black] at ({1.5*\ux}, 2.52) {Prior $\ge 3$ \cite{Nes96}};
+  \node[font=\scriptsize\bfseries, text=green!20!black, fill=white, fill opacity=0.96, text opacity=1, rounded corners=1.8pt, inner xsep=3.0pt, inner ysep=1.4pt] at ({3.92*\ux}, 2.52) {$+2$ NEW};
+  \node[font=\scriptsize\bfseries, text=red!55!black, fill=white, fill opacity=0.88, text opacity=1, rounded corners=1.2pt, inner sep=0.8pt] at ({5.88*\ux}, 2.52) {$>5$};
+  \node[gstarhalo] at ({5*\ux}, 2.52) {};
+  \node[gstar]     at ({5*\ux}, 2.52) {};
+  \node[anchor=west, font=\scriptsize\bfseries, text=green!25!black] at ({\xmax*\ux + 0.16}, 2.52) {$=5$ (Cor.~\ref{cor:alg-tau})};
+
+  \node[anchor=east, align=right, font=\footnotesize] at (-0.18, 1.52)
+    {\textbf{Algebraic nome $q\in\overline{\mathbb{Q}}$}\\[-1pt]{\scriptsize $\overline{\mathbb{Q}}(\pi,\log q,E_2,E_4,E_6)$ (5 gens)}};
+  \filldraw[prior]  (0, 1.18) rectangle ({3*\ux}, 1.86);
+  \filldraw[newres] ({3*\ux}, 1.18) rectangle ({5*\ux}, 1.86);
+  \filldraw[imposs] ({5*\ux}, 1.18) rectangle ({\xmax*\ux}, 1.86);
+  \node[font=\scriptsize, text=green!28!black] at ({1.5*\ux}, 1.52) {Prior $\ge 3$ \cite{Nes96}};
+  \node[font=\scriptsize\bfseries, text=green!20!black, fill=white, fill opacity=0.96, text opacity=1, rounded corners=1.8pt, inner xsep=3.0pt, inner ysep=1.4pt] at ({3.92*\ux}, 1.52) {$+2$ NEW};
+  \node[font=\scriptsize\bfseries, text=red!55!black, fill=white, fill opacity=0.88, text opacity=1, rounded corners=1.2pt, inner sep=0.8pt] at ({5.88*\ux}, 1.52) {$>5$};
+  \node[gstarhalo] at ({5*\ux}, 1.52) {};
+  \node[gstar]     at ({5*\ux}, 1.52) {};
+  \node[anchor=west, font=\scriptsize\bfseries, text=green!25!black] at ({\xmax*\ux + 0.16}, 1.52) {$=5$ (Cor.~\ref{cor:alg-q})};
+
+  \node[anchor=east, align=right, font=\footnotesize] at (-0.18, 0.52)
+    {\textbf{Zero $\rho$ of $E_2(\rho)=0$}\\[-1pt]{\scriptsize $\overline{\mathbb{Q}}(\rho,e^{2\pi i\rho},\pi,E_4,E_6)$ (5 gens)}};
+  \filldraw[prior]  (0, 0.18) rectangle ({3*\ux}, 0.86);
+  \filldraw[newres] ({3*\ux}, 0.18) rectangle ({5*\ux}, 0.86);
+  \filldraw[imposs] ({5*\ux}, 0.18) rectangle ({\xmax*\ux}, 0.86);
+  \node[font=\scriptsize, text=green!28!black] at ({1.5*\ux}, 0.52) {Prior $\ge 3$ \cite{Nes96}};
+  \node[font=\scriptsize\bfseries, text=green!20!black, fill=white, fill opacity=0.96, text opacity=1, rounded corners=1.8pt, inner xsep=3.0pt, inner ysep=1.4pt] at ({3.92*\ux}, 0.52) {$+2$ NEW};
+  \node[font=\scriptsize\bfseries, text=red!55!black, fill=white, fill opacity=0.88, text opacity=1, rounded corners=1.2pt, inner sep=0.8pt] at ({5.88*\ux}, 0.52) {$>5$};
+  \node[gstarhalo] at ({5*\ux}, 0.52) {};
+  \node[gstar]     at ({5*\ux}, 0.52) {};
+  \node[anchor=west, font=\scriptsize\bfseries, text=green!25!black] at ({\xmax*\ux + 0.16}, 0.52) {$=5$ (Cor.~\ref{cor:e2-zeros}, $\rho\notin\overline{\mathbb{Q}}$)};
+
+  \draw[thick, ->] (0, -0.14) -- ({\xmax*\ux + 0.18}, -0.14);
+  \foreach \k in {0,1,2,3,4,5,6} {
+    \draw[thick] ({\k*\ux}, -0.05) -- ({\k*\ux}, -0.24);
+    \node[anchor=north, font=\footnotesize\bfseries] at ({\k*\ux}, -0.28) {$\k$};
+  }
+  \node[anchor=north, font=\footnotesize] at ({3.32*\ux}, -0.72)
+    {Guaranteed transcendence degree $\operatorname{trdeg}_{\overline{\mathbb{Q}}} K$};
+\end{scope}
+\end{tikzpicture}}
+\caption{Before-and-after uniform transcendence-degree lower bounds on four canonical non-CM modular fields. Nesterenko's 1996 lower bound $\ge 3$ (pale green, sharp on CM points) left higher non-CM bounds open for thirty years; Theorem~\ref{thm:main} raises the general six-generator bound to $\ge 5$ (attained on the five-generator specializations below) and collapses the open gap completely on all three five-generator families (Corollaries~\ref{cor:alg-tau}, \ref{cor:alg-q}, and~\ref{cor:e2-zeros}).}
+\label{fig:landscape}
+\end{figure}
+
+On the quasi-modular side, although Ramanujan's weight-two Eisenstein series $E_2$ has infinitely many $\SL_2(\Z)$-inequivalent zeros in $\HH$---precisely one simple zero inside each Ford circle and none in the standard fundamental domain~\cite{EBS10} (see~\cite[Theorem~1.1]{IJT14} and~\cite[Theorem~3.1]{WY14})---even the transcendence of a single zero $\rho$ of $E_2$ remained open. For an oriented lattice $\Lambda = \Z\omega_1 + \Z\omega_2$ with period ratio $\tau = \omega_2/\omega_1 \in \HH$ and Weierstrass quasi-periods $(\eta_1, \eta_2)$, Sebbar~\cite{Seb26} showed that transcendence of every $E_2$-zero is equivalent to the assertion that no algebraic $\tau \in \Qbar \cap \HH$ admits a rational quasi-period ratio $[\eta_1 : \eta_2] \in \PP^1(\Q)$ (\cite[Conjecture~3.2]{Seb26}; cf.~\cite{SK21}). Sebbar also showed that for a hypothetical algebraic non-CM $\tau \in \Qbar \cap \HH$ with finite algebraic quasi-period ratio $\eta_2/\eta_1 \in \Qbar$ (in particular, a hypothetical algebraic zero of $E_2$ after an $\SL_2(\Z)$-basis change), for the natural analytic-subgroup homomorphism into $\Ga^2 \times E$, the required numerical inequality $4 \ge 12$ in Waldschmidt's criterion fails (\cite[\S14, Proposition~14.1]{Seb26}); he further formulated the algebraic quasi-period ratio conjecture $[\eta_1 : \eta_2] \notin \PP^1(\Qbar)$ for non-CM $\tau \in \Qbar \cap \HH$ (\cite[Conjecture~12.1]{Seb26}) and the sharp arbitrary-lattice bound $\trdeg_{\Qbar}\Qbar(\tau\cbr q\cbr j(\tau)\cbr \omega_1\cbr \omega_2\cbr \eta_1\cbr \eta_2) \ge 4$ (\cite[Conjecture~13.2]{Seb26}; cf.~\cite{Dia00,Fon23}).
+
+In this paper, building on the December 2026 period-monodromy and Kummer-image preprints of OpenAI~\cite{OAI-Mon26,OAI-Sch26} together with Serre's open image theorem~\cite{Ser72} and classical Legendre $\Gamma(2)$ monodromy~\cite{Sti15}, we establish a six-generator lower bound of $5$ at every non-CM point $\tau \in \HH$, settling each of these problems.
+
+
+\begin{theorem}[One-Point Non-CM Modular Schanuel]\label{thm:main}
+For every non-CM point $\tau \in \HH$ with nome $q = e^{2\pi i \tau}$,
+\begin{equation}\label{eq:main-eisenstein}
+\trdeg_{\Qbar} \Qbar\bigl(q,\; \tau,\; \pi,\; E_2(\tau),\; E_4(\tau),\; E_6(\tau)\bigr) \ge 5,
+\end{equation}
+and equivalently, with ordinary $\tau$-derivatives $j'(\tau) = \frac{d}{d\tau} j(\tau)$ and $j''(\tau) = \frac{d^2}{d\tau^2} j(\tau)$,
+\begin{equation}\label{eq:main-j}
+\trdeg_{\Qbar} \Qbar\bigl(q,\; \tau,\; \pi,\; j(\tau),\; j'(\tau),\; j''(\tau)\bigr) \ge 5.
+\end{equation}
+In geometric terms, for any elliptic curve $E/\C$ with $j(E) = j(\tau)$ given by a short Weierstrass equation $y^2 = 4x^3 - g_2 x - g_3$ whose invariants $g_2, g_3$ are algebraic over $\Q(j(\tau))$, with oriented period basis $(\omega_1, \omega_2)$ satisfying $\omega_2/\omega_1 = \tau$ and associated Weierstrass quasi-periods $(\eta_1, \eta_2)$,
+\begin{equation}\label{eq:main-periods}
+\trdeg_{\Qbar} \Qbar\bigl(g_2,\; g_3,\; q,\; \omega_1,\; \omega_2,\; \eta_1,\; \eta_2\bigr)
+= \trdeg_{\Qbar} \Qbar\bigl(j(\tau),\; q,\; \omega_1,\; \omega_2,\; \eta_1,\; \eta_2\bigr) \ge 5.
+\end{equation}
+\end{theorem}
+
+Equation~\eqref{eq:main-periods} (and Remark~\ref{rem:normalization} for arbitrary lattice rescalings with $g_2, g_3$ adjoined) establishes the non-CM one-nome specialization ($s = 1$, $n = 0$, $t_1 = 2\pi i\tau$) of Bertolin's elliptico-toric conjecture~\cite[\S1]{Ber02} (recorded in~\cite[Conjecture~4.1, eq.~(4.7)]{BW25}).
+
+\subsection{Five immediate arithmetic consequences}\label{subsec:consequences}
+
+Theorem~\ref{thm:main} settles five classical and recent transcendence problems directly, proved in Section~\ref{sec:corollaries}:
+
+\begin{enumerate}
+\item \emph{Non-CM algebraic $\tau$ and algebraic quasi-period ratios (Corollary~\ref{cor:alg-tau}).} For every non-CM algebraic number $\tau \in \Qbar \cap \HH$, the five numbers $e^{2\pi i \tau}, \pi, E_2(\tau), E_4(\tau), E_6(\tau)$ (equivalently $e^{2\pi i \tau}, \pi, j(\tau), j'(\tau), j''(\tau)$) are algebraically independent over $\Qbar$. In particular, $\pi E_2(\tau)$ and the quasi-period ratio $\eta_2/\eta_1$ are transcendental, settling~\cite[Conjecture~12.1]{Seb26}.
+\item \emph{Algebraic nome $q$ (Corollary~\ref{cor:alg-q}).} For every algebraic $q \in \Qbar$ with $0 < |q| < 1$ (for instance $q = 1/2$), the five numbers $\pi, \log q, E_2(q), E_4(q), E_6(q)$ (equivalently $\pi, \log q, j(q), j'(q), j''(q)$, where primes denote $\tau$-derivatives) are algebraically independent over $\Qbar$, strengthening~\cite{BDGP96,Nes96}.
+\item \emph{Tate nome of a non-CM elliptic curve over $\Qbar$ (Corollary~\ref{cor:tate-nome}).} For any non-CM elliptic curve $E/\Qbar$ in short Weierstrass form, its Tate nome $q = e^{2\pi i \omega_2/\omega_1}$ is algebraically independent of its four periods and quasi-periods $(\omega_1, \omega_2, \eta_1, \eta_2)$. (Here the four-fold independence of $(\omega_1, \omega_2, \eta_1, \eta_2)$ follows already from~\cite[Theorem~7.3]{OAI-Mon26} and Serre's open image theorem, while Corollary~\ref{cor:tate-nome} adds the fifth independence of the Tate nome $q$; as discussed in Remark~\ref{rem:llb}, this fixed-curve specialization also follows from the contemporaneous preprint of Long and Le~Blanc~\cite{LLB26}.)
+\item \emph{One-point MSCD, Nesterenko's five-number conjecture, and Sebbar's arbitrary-lattice bound (Corollary~\ref{cor:eterovic-nesterenko-sebbar}).} For every non-CM $\tau \in \HH$, we obtain $\trdeg_{\Qbar}\Qbar(\tau\cbr j(\tau)\cbr j'(\tau)\cbr j''(\tau)) \ge 3$ (\cite[Conjecture~3.2]{BE23}, \cite[Conjecture~2.3]{Ete25}; restated as \cite[Conjecture~6.4]{Seb26}), $\trdeg_{\Qbar}\Qbar(\tau\cbr q\cbr E_2(\tau)\cbr E_4(\tau)\cbr E_6(\tau)) \ge 4$ (\cite[Conjecture~1.11]{Nes01}, \cite[Conjecture~3.20]{Wal04}), and the arbitrary-lattice bound $\trdeg_{\Qbar}\Qbar(\tau\cbr q\cbr j(\tau)\cbr \omega_1\cbr \omega_2\cbr \eta_1\cbr \eta_2) \ge 4$ for every lattice normalization without requiring $g_2, g_3$ to be algebraic over $\Q(j(\tau))$ (\cite[Conjecture~13.2]{Seb26}).
+\item \emph{Zeros of $E_2$ and rational quasi-period ratios (Corollary~\ref{cor:e2-zeros}).} Every zero $\rho \in \HH$ of $E_2(\rho) = 0$ is non-CM and transcendental, and the five numbers $\rho, e^{2\pi i \rho}, \pi, E_4(\rho), E_6(\rho)$ (equivalently $\rho, e^{2\pi i \rho}, \pi, j(\rho), j'(\rho)$) are algebraically independent over $\Qbar$, confirming sharpness of Sebbar's Conjecture~13.2 at $\Lambda_\rho = \Z + \Z\rho$. Moreover, no algebraic $\tau \in \Qbar \cap \HH$ admits a rational quasi-period ratio $[\eta_1 : \eta_2] \in \PP^1(\Q)$, settling~\cite[Conjecture~3.2]{Seb26}.
+\end{enumerate}
+
+Table~\ref{tab:before-after} summarizes the state of knowledge before and after the present paper, matching the four-row comparison in Figure~\ref{fig:landscape}.
+
+\begin{table}[ht]
+\centering
+\caption{Previous state of knowledge versus the theorems proved in this paper (building on the December 2026 preprints~\cite{OAI-Mon26,OAI-Sch26}).}
+\label{tab:before-after}
+\small
+\renewcommand{\arraystretch}{1.22}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.46\textwidth}>{\raggedright\arraybackslash}p{0.49\textwidth}@{}}
+\toprule
+\textbf{Best result before this paper} & \textbf{New result in this paper} \\
+\midrule
+Nesterenko~\cite{Nes96}: $\trdeg_{\Q}\Q(q, E_2(\tau), E_4(\tau), E_6(\tau)) \ge 3$ for all $\tau \in \HH$ (sharp at CM points); Nesterenko's five-number conjecture~\cite{Nes01,Wal04} ($\ge 4$), one-point MSCD~\cite{BE23,Ete25} ($\ge 3$), and Sebbar's arbitrary-lattice bound~\cite{Seb26} ($\ge 4$) all open &
+\textbf{Theorem~\ref{thm:main} \& Corollary~\ref{cor:eterovic-nesterenko-sebbar}:} $\trdeg_{\Qbar}\Qbar(q, \tau, \pi, E_2(\tau), E_4(\tau), E_6(\tau)) \ge 5$ for every non-CM $\tau \in \HH$, proving Nesterenko's five-number conjecture ($\ge 4$), one-point MSCD ($\ge 3$), and Sebbar's sharp arbitrary-lattice bound ($\ge 4$) \\
+\addlinespace[4pt]
+Non-CM algebraic $\tau \in \Qbar \cap \HH$: only $\trdeg \ge 3$ from Nesterenko~\cite{Nes96} &
+\textbf{Corollary~\ref{cor:alg-tau}:} Full five-fold algebraic independence of $e^{2\pi i \tau}, \pi, E_2(\tau), E_4(\tau), E_6(\tau)$ (equivalently $e^{2\pi i \tau}, \pi, j(\tau), j'(\tau), j''(\tau)$), settling~\cite[Conjecture~12.1]{Seb26} ($[\eta_1:\eta_2] \notin \PP^1(\Qbar)$) \\
+\addlinespace[4pt]
+Algebraic nome $0 < |q| < 1$: Mahler--Manin~\cite{BDGP96} ($j(q) \notin \Qbar$) and Nesterenko~\cite{Nes96} ($\trdeg \ge 3$) &
+\textbf{Corollary~\ref{cor:alg-q}:} Full five-fold algebraic independence of $\pi, \log q, E_2(q), E_4(q), E_6(q)$ (equivalently $\pi, \log q, j(q), j'(q), j''(q)$; primes denote $\tau$-derivatives) \\
+\addlinespace[4pt]
+Transcendence of any zero $\rho$ of $E_2$ and transcendence of $\tau$ for $[\eta_1:\eta_2] \in \PP^1(\Q)$ (\cite[Conjecture~3.2]{Seb26}) open; independence of $(\rho, j(\rho), j'(\rho))$ deduced in~\cite[Theorem~6.5]{Seb26} only under Eterovi\'c's conjecture &
+\textbf{Corollary~\ref{cor:e2-zeros}:} Every zero $\rho$ of $E_2$ is non-CM, transcendental, and $(\rho, e^{2\pi i \rho}, \pi, E_4(\rho), E_6(\rho))$ (equivalently $\rho, e^{2\pi i \rho}, \pi, j(\rho), j'(\rho)$) are algebraically independent; settles~\cite[Conjecture~3.2]{Seb26} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Method, dependency profile, and organization}\label{subsec:method}
+
+A key structural feature of the proof of Theorem~\ref{thm:main} is that it avoids moving algebraic subgroups, universal vector extensions, the Mumford--Tate preprint~\cite{OAI-MT26}, and the exponential Schanuel and differential-independence theorems~\cite[Theorems~1.1 and~1.5]{OAI-Sch26}. Instead, the entire argument operates inside the single fixed five-dimensional connected $\Q$-algebraic group
+\[
+H := \GL_2 \ltimes_{\det} \Ga,
+\]
+where $\GL_2$ acts on $\Ga$ by the determinant, acting on the coupled homology $V_E \oplus V_{\tor} = H_1(E_\lambda;\Q) \oplus H_1(\Gm, \{1, q\}; \Q)$ of the Legendre elliptic family $E_\lambda$ and the punctured torus $\{1, q\} \subset \Gm$ over the $\Qbar$-Zariski locus $W$ of the period tuple. Omitting any separate determinant generator from the degree-$1$ coordinate system $A_1 = H^1(E_\lambda)^{\oplus 2} \oplus H^1(\Gm, \{1, q\})$ identifies the symmetric power $A_d = \Sym^d(A_1)$ with the space of all polynomials of total degree at most $d$ in five independent coordinates on $H$, with zero defining ideal ($I_d = 0$) and exact dimension $N_d = \binom{d+5}{5}$.
+
+The proof has three main ingredients. First, an algebraic group surjection lemma (Lemma~\ref{lem:surjection}) combines surjectivity onto $\GL_2$ (from Serre's open image theorem when $\lambda \in \Qbar$ and Legendre $\Gamma(2)$ monodromy when $\lambda \notin \Qbar$) with surjectivity onto $\Gm \ltimes \Ga$ (from~\cite[Lemma~3.1]{OAI-Sch26}, since $0 < |q| < 1$ excludes roots of unity on late approximating sheets) to force full $2$-adic monodromy $G_{2,k} = H_{\Q_2}$ at every sufficiently large scale $k$. This immediately rules out the jointly algebraic case $\lambda, q \in \Qbar$ via~\cite[Theorem~7.3]{OAI-Mon26}, giving a short deduction of the non-CM case of Mahler--Manin~\cite{BDGP96} from Serre's open image theorem,~\cite[Lemma~3.1]{OAI-Sch26}, and~\cite[Theorem~7.3]{OAI-Mon26}. Second, assuming for contradiction that $\dim W \le 4$, the Griffiths-transverse jet filtration adapted from~\cite[\S5.1]{OAI-Sch26} satisfies~\cite[Proposition~7.1]{OAI-Mon26} on the constant coordinate chain $0 \subset A_d \oplus 0 \subset U$, yielding an upper bound linear in $d$ for the mean vanishing order at selected sheet points. Third, an exact hockey-stick count on $\dim W \le 4$ forces the mean vanishing order strictly above that ceiling for large fixed degree $d$, a contradiction.
+
+Section~\ref{sec:premises} records the exact upstream statements imported from~\cite{OAI-Mon26,OAI-Sch26}. Section~\ref{sec:legendre} establishes the Legendre normalization, sign conventions, and exact field equivalences (Lemma~\ref{lem:field-equiv}). Section~\ref{sec:proof} proves Theorem~\ref{thm:main}. Section~\ref{sec:corollaries} deduces Corollaries~\ref{cor:alg-tau}--\ref{cor:e2-zeros} and compares Corollary~\ref{cor:tate-nome} with~\cite{LLB26} (Remark~\ref{rem:llb}). Section~\ref{sec:discussion} discusses CM specialization and open problems.
+
+\section{Upstream Period-Monodromy and Kummer-Image Inputs}\label{sec:premises}
+
+To maintain complete transparency between upstream inputs and the proofs in Sections~\ref{sec:legendre}--\ref{sec:corollaries}, we summarize the exact statements used from the December 2026 OpenAI preprints~\cite{OAI-Mon26,OAI-Sch26}. We have verified that the statements and hypotheses below match the released versions of~\cite{OAI-Mon26,OAI-Sch26}; we take their internal proofs as given. Neither the Mumford--Tate preprint~\cite{OAI-MT26} nor the exponential Schanuel and differential-independence theorems~\cite[Theorems~1.1 and~1.5]{OAI-Sch26} are used in the proof of Theorem~\ref{thm:main} or its corollaries. Moreover, neither~\cite[Theorems~1.1 and~1.5]{OAI-Sch26} nor the contemporaneous relative-Schanuel preprint~\cite{LLB26} implies Theorem~\ref{thm:main}: the former treats purely multiplicative exponentials without coupling them to the varying elliptic period matrix $P_{E_\lambda}$, while~\cite{LLB26} works over period fields of fixed algebraic varieties defined over $\Qbar$ and hence does not cover general non-CM $\tau \in \HH$ with transcendental $j(\tau)$ (such as algebraic $\tau$, algebraic $q$, or zeros of $E_2$).
+
+\begin{enumerate}
+\item \emph{Sheets, returns, and compatible systems (\cite[Proposition~2.1, \S\S4.1--4.2, \S5.2b, Theorems~5.2, 5.5, \S8.1]{OAI-Mon26}).} Let $W$ be a smooth irreducible affine variety over a number field $K_0 \subset \C$, $x \in W(\C)$ a generic complex point over $\Qbar$, and $f \in K_0[W]$ a coordinate function with $f(x) \notin \Qbar$. There exist fixed constants $0 < \gamma, \alpha_0 < 1$ and scales $k \to \infty$ with smooth geometrically integral varieties $Z_k$ over number fields $K_k \subset \C$ ($[K_k : \Q] \le k^{o(1)}$, $i \in K_k$, $K_0 \subseteq K_k$) carrying a fine sheet $S_k$ and a coarse sheet joined in a common marking near $x$. Here $S_k$ is a graph over a polydisk in which $f$ is a submersion and satisfies $\sup_{p \in S_k} \|p - x\| = o(e^{-Ck})$ for every fixed $C > 0$. Moreover, for any connected finite \'etale cover of $Z_k/K_k$ of degree $M_k$, Lemma~4.2 of~\cite{OAI-Mon26} produces a single closed point yielding conjugate packets on all lifts of the fine sheet whose height parameter $h_{\mathrm{pkt}}$ and density parameter $\delta$ satisfy $(1 + h_{\mathrm{pkt}} + \log k)/\delta \le M_k k^{\alpha_0}$.
+
+A \emph{compatibly presented system} on $W$ (\cite[\S8.1]{OAI-Mon26}) is a subquotient of a finite direct sum of tensor products of Tate objects $\Q(-1) = H^1(\Gm)$ and cohomology of smooth quasi-projective families and smooth (possibly disconnected) divisor pairs $(Y, D)$, equipped with compatible Betti mixed Hodge structures, algebraic de Rham vector bundles with Gauss--Manin connection, and lisse arithmetic $2$-adic sheaves. By its \emph{Hodge indices} we mean the indices $p, q$ with nonzero Deligne splitting component $I^{p,q}$. Any fixed finite collection of compatibly presented systems and Griffiths-transverse flags admits a fixed spreading over $W$ such that for any bounded family of packets converging to $x$ with $1 + h_{\mathrm{pkt}} + \log k \le \delta k^\alpha$ ($\alpha_0 < \alpha < 1$, $\max\{\gamma, 7/10, (1+\alpha)/2\} < \beta_- < \beta_+ < 1$), Theorem~5.5 compares flag sizes at a common embedding, with dormant Hodge frames constructed via functorial Deligne splitting (\cite[\S5.2b, p.~31]{OAI-Mon26}).
+
+\item \emph{Actual arithmetic orbit estimate (\cite[Theorem~6.1]{OAI-Mon26}).} Let $V$ be a system with Betti lattice $\Lambda$ such that a Tate twist $Y$ of $V^\vee$ is compatibly presented with nonnegative Hodge indices and admits the Hodge case of Theorem~5.5 on a fixed spreading chosen before defining the arithmetic monodromy image $\Gamma$. For any sequence of low-height integral vectors $e \in \Lambda$, the dyadic orbit span $S_2 = \langle \Gamma e \rangle_{\Q_2}$ descends to a rational subspace of low height and satisfies $[S_2 \cap (\Lambda \otimes \Z_2) : \langle \Gamma e \rangle_{\Z_2}] \le k^{o(1)}$.
+
+\item \emph{Mean order bound and period orbit bound (\cite[Proposition~7.1, Theorem~7.3]{OAI-Mon26}; cf.~\cite[\S6.1]{OAI-Sch26}).} Fix a compatibly presented system $U$ on $W$ with Griffiths-transverse flag $F^\bullet$ and fixed spreading. Suppose at each scale $k$ we have a low-height $\Gamma_k$-stable chain $B_0 \subset B_1 \subset U_B$ of sub-MHS with saturated lattices, quotient $Q = B_1/B_0$ of rank $r_Q > 0$ and lattice $L_Q$, and absolute weights and Hodge indices on $Q$ bounded by $a^* \ge 0$. Suppose further that on all of $U$ there is an $o(e^{-Ck})$-close replacement active flag (inducing a flag $F'_b$ on $Q$) admitting a simultaneously adapted frame with the chain of matrix and inverse norm $\le \exp(O(k^\gamma))$, and a low-height integral row $e \in L_Q^\vee$ killing $(F'_b)^1$ at all receiving embeddings whose $\Gamma_k$-translates have subpower index in $L_Q^\vee \otimes \Z_2$. Then there exist points $b$ in the original packets with
+\[
+\limsup_{k \to \infty} \frac{h(F'_b)}{r_Q} \le \frac{3 - \eta_0}{2\eta_0} a^*,
+\]
+where $h(F'_b) = \sum_{j \ge 1} \dim_\C (F'_b)^j$ and $\eta_0 = \eta_0(\beta_+) \in (0, 1)$ depends only on $\beta_+$. At a number-field point $\Spec K_0$, Theorem~7.3 states that for a compatibly presented system $V$ with comparison matrix $c_V$, one has $\trdeg_{\Qbar} \Qbar(c_V) \ge \dim G_2^\circ$, where $G_2^\circ$ is the identity component of the Zariski closure of the $2$-adic Galois image on $V$.
+
+\item \emph{One-unit Kummer image (\cite[Lemma~3.1]{OAI-Sch26}).} Over a smooth geometrically integral variety $Z/K$ with a regular unit $q \in \mathcal{O}(Z)^\times$ avoiding $1$, if $q$ is not a root of unity in $K(Z)^\times$, then the Zariski closure of the arithmetic $2$-adic monodromy on the marked relative homology $H_1(\Gm, \{1, q\}; \Q_2)$ is the full two-dimensional group $(\Gm \ltimes \Ga)_{\Q_2}$.
+\end{enumerate}
+
+\section{Legendre Normalization, Quasi-Periods, and Field Equivalences}\label{sec:legendre}
+
+Fix a non-CM point $\tau \in \HH$ and set $q := e^{2\pi i \tau}$ and $\theta := 2\pi i$. Since $\tau$ is not imaginary quadratic, $\tau$ is not $\SL_2(\Z)$-equivalent to $i$ or $e^{2\pi i/3}$; hence $j(\tau) \notin \{0, 1728\}$, so $E_4(\tau) \neq 0$, $E_6(\tau) \neq 0$, and $E_4(\tau)^3 - E_6(\tau)^2 = 1728\Delta(\tau) \neq 0$.
+
+Choose a Legendre parameter $\lambda \in \C \setminus \{0, 1\}$ satisfying
+\begin{equation}\label{eq:j-lambda}
+j(\tau) = 256 \frac{(\lambda^2 - \lambda + 1)^3}{\lambda^2 (1 - \lambda)^2}.
+\end{equation}
+Under the change of variables $X = x + \frac{\lambda+1}{3}$ and $Y = \frac{1}{2}y$, the Legendre curve $Y^2 = X(X-1)(X-\lambda)$ transforms into the short Weierstrass model over $\Q(\lambda)$,
+\begin{equation}\label{eq:weierstrass-lambda}
+E_\lambda : y^2 = 4x^3 - g_2(\lambda) x - g_3(\lambda),
+\end{equation}
+with invariants and discriminant
+\begin{equation}\label{eq:g2-g3-lambda}
+\begin{aligned}
+g_2(\lambda) &= \frac{4}{3}(\lambda^2 - \lambda + 1), \qquad
+g_3(\lambda) = \frac{4}{27}(2\lambda - 1)(\lambda + 1)(\lambda - 2), \\
+\Delta(\lambda) &= g_2(\lambda)^3 - 27 g_3(\lambda)^2 = 16\lambda^2(1 - \lambda)^2.
+\end{aligned}
+\end{equation}
+Because $j(\tau) \notin \{0, 1728\}$, we have $\lambda \notin \{0, 1, -1, \frac{1}{2}, 2, e^{\pm \pi i/3}\}$, and therefore $g_2(\lambda) \neq 0$, $g_3(\lambda) \neq 0$, and $\Delta(\lambda) \neq 0$.
+
+Let $\Lambda_\lambda = \Z\omega_1 + \Z\omega_2 \subset \C$ be the period lattice of $E_\lambda$ for the invariant differential $\frac{dx}{y}$, with oriented Betti basis $(\gamma_1, \gamma_2)$ of $H_1(E_\lambda(\C), \Z)$ satisfying $\omega_2/\omega_1 = \tau \in \HH$. Let $\eta_j = 2\zeta_{\Lambda_\lambda}(\omega_j/2) = -\int_{\gamma_j} x\frac{dx}{y}$ ($j = 1, 2$) be the classical Weierstrass quasi-periods (since $d\zeta_{\Lambda_\lambda}(z) = -\wp_{\Lambda_\lambda}(z)\,dz = -x\frac{dx}{y}$). As $\Impart(\omega_2/\omega_1) > 0$, Legendre's relation reads
+\begin{equation}\label{eq:legendre-rel}
+\eta_1 \omega_2 - \eta_2 \omega_1 = 2\pi i = \theta.
+\end{equation}
+In the Betti basis $(\gamma_1, \gamma_2)$ of $H_1(E_\lambda, \Q)$ and the algebraic de Rham basis $\bigl(\frac{dx}{y}, x\frac{dx}{y}\bigr)$ of $H^1_{\dR}(E_\lambda)$, the Betti-to-de Rham comparison matrix is
+\begin{equation}\label{eq:period-matrix}
+P_{E_\lambda}
+= \begin{pmatrix} \int_{\gamma_1} \frac{dx}{y} & \int_{\gamma_2} \frac{dx}{y} \\[4pt] \int_{\gamma_1} x\frac{dx}{y} & \int_{\gamma_2} x\frac{dx}{y} \end{pmatrix}
+= \begin{pmatrix} \omega_1 & \omega_2 \\[2pt] -\eta_1 & -\eta_2 \end{pmatrix},
+\qquad \det P_{E_\lambda} = \eta_1\omega_2 - \eta_2\omega_1 = \theta.
+\end{equation}
+
+The next lemma translates the three formulations in Theorem~\ref{thm:main} into the period field of $E_\lambda$ and collects the exact Eisenstein--Weierstrass identities used throughout the paper.
+
+\begin{lemma}[Exact field and derivative equivalences]\label{lem:field-equiv}
+\leavevmode
+\begin{enumerate}
+\item \emph{(Eisenstein--Weierstrass identities for arbitrary oriented lattices.)} For every $\tau \in \HH$ (including CM points and $j(\tau) \in \{0, 1728\}$) and every oriented lattice $\Lambda = \Z\omega_1 + \Z\omega_2$ with $\omega_2/\omega_1 = \tau$, invariants $g_2(\Lambda), g_3(\Lambda)$, and first quasi-period $\eta_1 = 2\zeta_\Lambda(\omega_1/2)$,
+\begin{equation}\label{eq:eisenstein-weierstrass}
+E_2(\tau) = \frac{3\omega_1\eta_1}{\pi^2} = -12\frac{\omega_1\eta_1}{\theta^2}, \qquad
+E_4(\tau) = 12 g_2(\Lambda)\left(\frac{\omega_1}{\theta}\right)^4, \qquad
+E_6(\tau) = -216 g_3(\Lambda)\left(\frac{\omega_1}{\theta}\right)^6.
+\end{equation}
+\item \emph{(Field equality for derivatives.)} For every non-CM $\tau \in \HH$, setting $D := q\frac{d}{dq} = \theta^{-1}\frac{d}{d\tau}$, we have $Dj(\tau) = -\frac{E_6(\tau)}{E_4(\tau)} j(\tau) \neq 0$ and
+\begin{equation}\label{eq:field-deriv}
+\Qbar\bigl(\pi,\; E_2(\tau),\; E_4(\tau),\; E_6(\tau)\bigr)
+= \Qbar\bigl(\pi,\; j(\tau),\; j'(\tau),\; j''(\tau)\bigr).
+\end{equation}
+\item \emph{(Identical algebraic closures.)} For every non-CM $\tau \in \HH$ and Legendre model $E_\lambda$ as above, the three fields
+\begin{align*}
+F_1 &:= \Qbar\bigl(\lambda,\; q,\; \omega_1,\; \omega_2,\; \eta_1,\; \eta_2\bigr), \\
+F_2 &:= \Qbar\bigl(q,\; \tau,\; \pi,\; E_2(\tau),\; E_4(\tau),\; E_6(\tau)\bigr), \\
+F_3 &:= \Qbar\bigl(q,\; \tau,\; \pi,\; j(\tau),\; j'(\tau),\; j''(\tau)\bigr)
+\end{align*}
+have the same algebraic closure in $\C$, and hence the same transcendence degree over $\Qbar$. The same holds if $E_\lambda$ is replaced by any short Weierstrass model $y^2 = 4x^3 - g_2 x - g_3$ with $j = j(\tau)$ and $g_2, g_3$ algebraic over $\Q(j(\tau))$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) For the normalized lattice $\Lambda_\tau = \Z + \Z\tau$, standard Fourier expansions give $g_2(\Lambda_\tau) = 120\zeta(4)E_4(\tau) = \frac{1}{12}\theta^4 E_4(\tau)$, $g_3(\Lambda_\tau) = 280\zeta(6)E_6(\tau) = -\frac{1}{216}\theta^6 E_6(\tau)$, and $\eta_1(\Lambda_\tau) = 2\zeta(2)E_2(\tau) = \frac{\pi^2}{3}E_2(\tau) = -\frac{1}{12}\theta^2 E_2(\tau)$. Homogeneity under $\Lambda = \omega_1\Lambda_\tau$ gives $g_2(\Lambda) = \omega_1^{-4}g_2(\Lambda_\tau)$, $g_3(\Lambda) = \omega_1^{-6}g_3(\Lambda_\tau)$, and $\eta_1 = \omega_1^{-1}\eta_1(\Lambda_\tau)$, yielding~\eqref{eq:eisenstein-weierstrass} for every oriented lattice.
+
+(2) By Ramanujan's differential identities $DE_2 = \frac{1}{12}(E_2^2 - E_4)$, $DE_4 = \frac{1}{3}(E_2 E_4 - E_6)$, and $DE_6 = \frac{1}{2}(E_2 E_6 - E_4^2)$, differentiating $j = 1728 E_4^3 / (E_4^3 - E_6^2)$ yields
+\[
+Dj = 1728\frac{E_4^2 E_6(2E_4 DE_6 - 3E_6 DE_4)}{(E_4^3 - E_6^2)^2} = -1728\frac{E_4^2 E_6}{E_4^3 - E_6^2} = -\frac{E_6}{E_4} j \neq 0.
+\]
+Differentiating once more gives
+\[
+D^2 j = j\left(\frac{E_6^2}{E_4^2} - \frac{E_4 DE_6 - E_6 DE_4}{E_4^2}\right) = \frac{1}{6} E_2\, Dj + \frac{1}{2} j E_4 + \frac{2}{3}\frac{(Dj)^2}{j}.
+\]
+From $1 - \frac{1728}{j} = \frac{E_6^2}{E_4^3} = \frac{(Dj)^2}{j^2 E_4}$, we find $E_4 = \frac{(Dj)^2}{j(j - 1728)}$, and substituting this into the previous display yields
+\begin{equation}\label{eq:D2j}
+D^2 j = \frac{1}{6} E_2\, Dj + \frac{7j - 6912}{6j(j - 1728)}(Dj)^2.
+\end{equation}
+Since $j' = \theta Dj$ and $j'' = \theta^2 D^2 j$, we have $\Qbar(\pi, j, j', j'') \subseteq \Qbar(\pi, E_2, E_4, E_6)$. Conversely, since $j(\tau) \notin \{0, 1728\}$ and $Dj(\tau) \neq 0$, solving the preceding relations expresses $E_4(\tau), E_6(\tau), E_2(\tau)$ rationally over $\Q$ in $j(\tau), Dj(\tau), D^2 j(\tau)$:
+\begin{align*}
+E_4(\tau) &= \frac{(Dj(\tau))^2}{j(\tau)(j(\tau) - 1728)}, \qquad
+E_6(\tau) = -\frac{Dj(\tau)}{j(\tau)} E_4(\tau), \\
+E_2(\tau) &= \frac{6}{Dj(\tau)}\left(D^2 j(\tau) - \frac{7j(\tau) - 6912}{6j(\tau)(j(\tau) - 1728)}(Dj(\tau))^2\right).
+\end{align*}
+Hence all three lie in $\Qbar(\pi, j(\tau), j'(\tau), j''(\tau))$, proving~\eqref{eq:field-deriv}.
+
+(3) Part~(2) gives $F_2 = F_3$, and part~(1) with $\tau = \omega_2/\omega_1$ and $\theta = \eta_1\omega_2 - \eta_2\omega_1$ gives $F_2 \subseteq F_1$. Conversely, $\lambda$ is algebraic of degree at most $6$ over $\Q(j(\tau)) \subset F_2$ by~\eqref{eq:j-lambda}; since $g_2(\lambda) \neq 0$,~\eqref{eq:eisenstein-weierstrass} gives $\omega_1^4 = \theta^4 E_4(\tau)/(12 g_2(\lambda)) \in F_2(\lambda)^\times$, so $\omega_1$ is algebraic over $F_2$. Then $\omega_2 = \tau\omega_1$, $\eta_1 = \pi^2 E_2(\tau)/(3\omega_1)$, and $\eta_2 = (\eta_1\omega_2 - \theta)/\omega_1$ all lie in $F_2(\lambda, \omega_1)$, so $\overline{F_1} = \overline{F_2} = \overline{F_3}$. Finally, any other short Weierstrass model with $j = j(\tau)$ and $g_2, g_3$ algebraic over $\Q(j(\tau))$ differs from $E_\lambda$ by a homothety $\Lambda = \alpha \Lambda_\lambda$ with $\alpha^4 = g_2(\lambda)/g_2$ algebraic over $\Q(j(\tau))$, leaving the algebraic closure unchanged.
+\end{proof}
+
+\begin{remark}[Model normalization]\label{rem:normalization}
+When $g_2$ and $g_3$ are adjoined, the lower bound $\trdeg_{\Qbar}\Qbar(g_2\cbr g_3\cbr q\cbr \omega_1\cbr \omega_2\cbr \eta_1\cbr \eta_2) \ge 5$ holds for every complex lattice with non-CM period ratio $\tau$, since the scaling factor $\alpha$ relating $\Lambda$ to $\Lambda_\lambda$ is algebraic over $\Q(g_2\cbr g_3\cbr \lambda)$. This confirms the one-nome specialization of Bertolin's elliptico-toric conjecture~\cite[\S1]{Ber02}, \cite[Conjecture~4.1, eq.~(4.7)]{BW25} for every scaling. Dropping $g_2, g_3$ for an arbitrary lattice rescaling can decrease the transcendence degree from $5$ to $4$ (the analytic-lattice normalization subtlety noted in~\cite[\S13]{Seb26} regarding~\cite[p.~196]{Dia00}), as occurs at $\Lambda_\rho = \Z + \Z\rho$ for a zero $\rho$ of $E_2$; see Corollaries~\ref{cor:eterovic-nesterenko-sebbar}(3) and~\ref{cor:e2-zeros}(2).
+\end{remark}
+
+\section{Proof of Theorem~\texorpdfstring{\ref{thm:main}}{1.1}}\label{sec:proof}
+
+By Lemma~\ref{lem:field-equiv}(3), it suffices to prove $\trdeg_{\Qbar} F_1 \ge 5$, where $F_1 = \Qbar(\lambda, q, \omega_1, \omega_2, \eta_1, \eta_2)$. Figure~\ref{fig:architecture} summarizes the fixed-group monodromy surjection and mean-jet-order contradiction established in this section.
+
+\begin{figure}[ht]
+\centering
+\resizebox{\textwidth}{!}{\begin{tikzpicture}[
+    >=Latex,
+    font=\small,
+    pbox/.style={rectangle, rounded corners=3pt, draw=black!65, fill=black!3,
+      line width=0.75pt, inner sep=4.5pt, font=\scriptsize},
+    gbox/.style={rectangle, rounded corners=3pt, draw=green!30!black, fill=green!12!teal!10,
+      line width=0.95pt, inner sep=4.8pt, font=\scriptsize},
+    rbox/.style={rectangle, rounded corners=3pt, draw=red!55!black, fill=red!10,
+      line width=0.85pt, inner sep=4.5pt, font=\scriptsize}
+]
+
+\node[anchor=west, font=\bfseries\footnotesize] (tA) at (0.00, 6.72)
+  {(a) Fixed 5D group $H = \mathrm{GL}_2 \ltimes_{\det} \mathbb{G}_a$ ($I_d = 0$)};
+
+\node[rbox, text width=7.65cm, align=flush center, anchor=north] (c2a) at (4.00, 6.38)
+  {\textbf{Case 2A} ($\lambda, q \in \overline{\mathbb{Q}}$): Serre~\cite{Ser72} + OpenAI~\cite[Lem.\,3.1]{OAI-Sch26}\\[1pt]
+   $\Longrightarrow \dim G_2 = 5$ vs.\ $\operatorname{trdeg}\le 4$ (OpenAI~\cite[Thm.\,7.3]{OAI-Mon26})\\[1pt]
+   $\Longrightarrow$ \textcolor{red!65!black}{\textbf{Ruled out}}};
+
+\node[pbox, text width=3.54cm, align=flush center, minimum height=3.32cm, below=0.30cm of c2a.south west, anchor=north west] (pr1)
+  {\textbf{Elliptic $\mathrm{pr}_1(G_{2,k})$}\\[2pt]
+   \emph{Case 1} ($\lambda\notin\overline{\mathbb{Q}}$):\\
+   Legendre $\Gamma(2)$, $U_0,U_1$\\
+   (Stix~\cite{Sti15}) + cyclotomic $\det$\\[2pt]
+   \emph{Case 2B} ($\lambda\in\overline{\mathbb{Q}}$):\\
+   Serre~\cite{Ser72}\\[2pt]
+   $\Longrightarrow \mathrm{pr}_1(G_{2,k}) = \mathrm{GL}_{2,\mathbb{Q}_2}$};
+
+\node[pbox, text width=3.54cm, align=flush center, minimum height=3.32cm, below=0.30cm of c2a.south east, anchor=north east] (pr2)
+  {\textbf{Kummer $\mathrm{pr}_2(G_{2,k})$}\\[2pt]
+   $0 < |q(x)| < 1$\\[1pt]
+   $\Rightarrow q \notin \mu_\infty(K_k(Z_k))$ ($k\gg 0$)\\[2pt]
+   OpenAI~\cite[Lem.\,3.1]{OAI-Sch26}\\
+   (one-unit Kummer):\\[2pt]
+   $\Longrightarrow \mathrm{pr}_2(G_{2,k}) = (\mathbb{G}_m \ltimes \mathbb{G}_a)_{\mathbb{Q}_2}$};
+
+\node[gbox, text width=7.65cm, align=flush center, below=0.38cm of pr1.south west, anchor=north west] (lem)
+  {\textbf{Algebraic Surjection Lemma}\\
+   ($\mathrm{SL}_2$ perfect, $\mathbb{G}_m\ltimes\mathbb{G}_a$ non-abelian):\\[1pt]
+   $G_{2,k} = H_{\mathbb{Q}_2}$ at \textbf{every} large scale $k$\\
+   (same fixed group for all $k\gg 0$)};
+
+\node[gbox, text width=7.65cm, align=flush center, fill=green!18!teal!16, below=0.34cm of lem.south west, anchor=north west] (ad)
+  {$A_d = \operatorname{Sym}^d\bigl(H^1(E_\lambda)^{\oplus 2} \oplus H^1(\mathbb{G}_m,\{1,q\})\bigr)$\\[1pt]
+   $I_d = 0$,\quad $N_d = \binom{d+5}{5}$,\quad $a^* = 2d$};
+
+\draw[->, thick, black!70] (pr1.south) -- (pr1.south |- lem.north);
+\draw[->, thick, black!70] (pr2.south) -- (pr2.south |- lem.north);
+\draw[->, thick, green!30!black] (lem.south) -- (ad.north);
+
+\begin{scope}[shift={(9.45, 0.85)}]
+  \node[anchor=west, font=\bfseries\footnotesize] at (-0.42, 5.87)
+    {(b) Mean jet order $h(F'_{p_k})/N_d$ if $\dim W \le 4$};
+
+  \begin{scope}
+    \clip (0.0, 0.0) rectangle (6.05, 5.30);
+
+    \fill[red!13] (0.0, 0.0) -- (6.05, 3.388) -- (6.05, 5.30) -- (0.0, 5.30) -- cycle;
+
+    \fill[black!4] (0.0, 0.0) -- (6.05, 0.0) -- (6.05, 3.388) -- cycle;
+
+    \fill[red!42, postaction={pattern=north west lines, pattern color=red!45!black!45}]
+      (3.00, 1.68) -- (6.05, 4.608) -- (6.05, 3.388) -- cycle;
+
+    \draw[red!65!black, line width=1.25pt] (0.0, 0.0) -- (6.05, 3.388);
+
+    \draw[green!28!black, line width=1.45pt] (1.25, 0.0) -- (6.05, 4.608);
+
+    \draw[black!70, densely dashed, line width=0.85pt] (3.00, 0.0) -- (3.00, 1.68);
+
+    \filldraw[fill=white, draw=black, line width=1.0pt] (3.00, 1.68) circle (2.8pt);
+  \end{scope}
+
+  \draw[thick, ->] (0.0, 0.0) -- (6.18, 0.0) node[anchor=north east, font=\scriptsize] {degree $d$};
+  \draw[thick, ->] (0.0, 0.0) -- (0.0, 5.42);
+  \node[rotate=90, anchor=south, font=\scriptsize] at (-0.28, 2.65) {Mean jet order $h(F'_{p_k})/N_d$};
+
+  \draw[thick] (3.00, 0.08) -- (3.00, -0.09);
+  \node[anchor=north, font=\scriptsize\bfseries] at (3.00, -0.10) {$d^* = \dfrac{L_0^5}{L_0 - C_0}$};
+
+  \node[anchor=north west, font=\scriptsize, text=red!65!black, align=left] at (0.10, 5.15)
+    {\textbf{Forbidden in $\limsup$} (\cite[Prop.\,7.1]{OAI-Mon26})\\[2pt]
+     $\limsup \tfrac{h(F'_{p_k})}{N_d} \le C_0\,d$,\quad $C_0 = \tfrac{3-\eta_0}{\eta_0}$};
+
+  \node[anchor=north west, font=\scriptsize\bfseries, text=green!22!black, align=left,
+        text width=2.66cm, fill=white, fill opacity=0.94, text opacity=1, inner sep=2.4pt,
+        rounded corners=2pt, draw=green!35!black!65, very thin]
+    at (0.12, 3.88) {Hockey-stick ($\dim W \le 4$):\\[-1pt]$\ge L_0 d - L_0^5$\\[-1pt]{\normalfont\scriptsize ($L_0 > C_0$)}};
+  \draw[->, thick, green!28!black] (2.94, 3.32) -- (4.65, 3.26);
+
+  \node[anchor=south east, font=\scriptsize\bfseries, text=red!65!black, align=flush center,
+        text width=2.50cm, fill=white, fill opacity=0.96, text opacity=1, inner sep=2.6pt,
+        rounded corners=2pt, draw=red!55!black, thin]
+    at (5.98, 0.24) {\textbf{Contradiction}\\($d > d^*$)\\[-1pt]$\Longrightarrow \dim W \ge 5$};
+  \draw[->, thick, red!65!black] (5.12, 1.38) -- (5.32, 3.45);
+\end{scope}
+\end{tikzpicture}}
+\caption{Fixed-group proof mechanism for Theorem~\ref{thm:main}. Panel~(a) shows how Case~2A is eliminated directly while Cases~1 and~2B force full $2$-adic monodromy $G_{2,k} = H_{\Q_2}$ at every large scale $k$ without moving subgroups. Panel~(b) shows the resulting mean-jet-order contradiction for $d > d^* = L_0^5/(L_0 - C_0)$, where $C_0 := (3-\eta_0)/\eta_0$, under $\dim W \le 4$.}
+\label{fig:architecture}
+\end{figure}
+
+\subsection{Smooth affine locus and unrestricted polynomial systems \texorpdfstring{$A_d$}{Ad}}\label{subsec:locus}
+
+Set $x := (\lambda\cbr q\cbr \omega_1\cbr \omega_2\cbr -\eta_1\cbr -\eta_2) \in \C^6$, and let $W/K_0$ be a smooth affine open subset of the $\Qbar$-Zariski closure of $x$ in $\mathbb{A}^6$, descending to a fixed number field $K_0 \subset \C$ containing $i$ and enlarged so that $K_0$ contains $\lambda$ if $\lambda \in \Qbar$ and $q$ if $q \in \Qbar$. Then $W$ is geometrically irreducible over $K_0$, $x$ is generic on $W$ over $\Qbar$, and $d_W := \dim W = \trdeg_{\Qbar} F_1$. By slight abuse of notation, write $(\lambda\cbr q\cbr W_1\cbr W_2\cbr N_1\cbr N_2)$ for the coordinate functions on $W$ evaluating to $x$ at $x$. Shrinking $W$ once over $K_0$ (preserving $x \in W(\C)$ by genericity, strictly before selecting any exponents in Section~\ref{subsec:mean-order}), we fix \'etale coordinates $(u_1, \dots, u_{d_W})$ on $W$ over $K_0$ and require throughout $W$ that:
+\begin{itemize}
+\item $\lambda \notin \{0, 1\}$, so the Legendre family $E_\lambda \to W$ is smooth projective;
+\item $q \notin \{0, 1\}$, so $\{1, q\} \subset \Gm$ is a smooth relative divisor over $W$ (valid at $x$ since $0 < |q(x)| = e^{-2\pi\Impart\tau} < 1$);
+\item $W_1 \neq 0$ and $t := W_1 N_2 - W_2 N_1 \neq 0$ (valid at $x$ since $\omega_1 \neq 0$ and $t(x) = \det P_{E_\lambda} = \theta \neq 0$).
+\end{itemize}
+
+Set $T := \begin{pmatrix} W_1 & W_2 \\ N_1 & N_2 \end{pmatrix}$ and $z := t \cdot (W_2/W_1) \in K_0[W]$. At $x$, we have $T(x) = P_{E_\lambda}$, $t(x) = \theta$, and $z(x) = \theta\tau$. On a simply connected analytic neighborhood $\mathcal{U} \subset W(\C)$ of $x$, mark the flat Betti local systems
+\[
+V_E := H_1(E_\lambda; \Q), \qquad V_{\tor} := H_1(\Gm, \{1, q\}; \Q)
+\]
+by continuous families of oriented bases $(\gamma_1, \gamma_2)$ of $V_E$ and $(\text{loop},\; \text{path } 1 \to q)$ of $V_{\tor}$, selecting the local analytic branch of $\log q$ on $\mathcal{U}$ normalized by $\log q(x) = \theta\tau = z(x)$. In these Betti bases and the algebraic de Rham bases $\bigl(\frac{dx}{y}, x\frac{dx}{y}\bigr)$ of $H^1_{\dR}(E_\lambda)$ and $\bigl(\frac{du}{u}, \partial\bigr)$ of $H^1_{\dR}(\Gm, \{1, q\})$ (where $\partial$ is the relative boundary $0$-cochain pairing to $0$ on the loop and $1$ on the path $1 \to q$; see~\cite[\S3.1]{OAI-Sch26}), the Betti-to-de Rham comparison matrices on $\mathcal{U}$ are
+\[
+c_E(w) = P_{E_{\lambda(w)}} = \begin{pmatrix} \omega_1(w) & \omega_2(w) \\ -\eta_1(w) & -\eta_2(w) \end{pmatrix}, \qquad
+c_{\tor}(w) = \begin{pmatrix} \theta & \log q(w) \\ 0 & 1 \end{pmatrix},
+\]
+with $\det c_E(w) = \theta$ identically on $\mathcal{U}$, identifying $\bigwedge^2 V_E \cong \Q(1) \subset V_{\tor}$ compatibly across Betti, de Rham, and $2$-adic \'etale realizations.
+
+Define the fixed five-dimensional connected $\Q$-algebraic group
+\[
+H := \GL_2 \ltimes_{\det} \Ga, \qquad
+(a, b)(a', b') = \bigl(aa',\; b + (\det a) b'\bigr), \qquad
+(a, b)^{-1} = \bigl(a^{-1},\; -(\det a)^{-1} b\bigr).
+\]
+An element $g = (a, b) \in H$ acts on $V_E$ by $a$ and on $V_{\tor}$ by $\begin{pmatrix} \det a & b \\ 0 & 1 \end{pmatrix}$. Bundling the comparison matrices as $c(w) := (c_E(w), \log q(w)) \in H(\C)$ and the proposed algebraic comparison as $\sigma(w) := (T(w), z(w)) \in H(\C)$ (as $t(w) = \det T(w)$), the local discrepancy map $\Phi(w) := c(w)^{-1}\sigma(w) : \mathcal{U} \to H(\C)$ is
+\[
+\Phi(w) = \left(P_{E_{\lambda(w)}}^{-1} T(w),\; \frac{z(w) - \log q(w)}{\theta}\right), \qquad \Phi(x) = (I_2, 0) = 1_H.
+\]
+For $p \in \mathcal{U}$, set $\Phi_p(w) := \Phi(p)^{-1}\Phi(w)$, so that $\Phi_p(p) = 1_H$.
+
+For each integer $d \ge 1$, form the compatibly presented system on $W$ (in the sense of~\cite[\S8.1]{OAI-Mon26}, requiring neither duals, positive Tate twists, nor blowups):
+\[
+A_1 := H^1(E_\lambda)^{\oplus 2} \oplus H^1(\Gm, \{1, q\}), \qquad A_d := \Sym^d(A_1).
+\]
+Identifying the dual bases of $(V_E^\vee)^{\oplus 2}$ with the two columns of $a = (a_{ij})$ and the dual basis of $V_{\tor}^\vee$ with $(b, \mathbf{1})$, left translation $(L_g P)(u) := P(g^{-1}u)$ acts on $A_1$ by:
+\begin{itemize}
+\item $a \mapsto (a')^{-1} a$ on $H^1(E_\lambda)^{\oplus 2} = (V_E^\vee)^{\oplus 2}$ under $(a', b')^{-1}$;
+\item $b \mapsto (\det a')^{-1}(b - b' \mathbf{1})$ and $\mathbf{1} \mapsto \mathbf{1}$ on $H^1(\Gm, \{1, q\}) = V_{\tor}^\vee$.
+\end{itemize}
+Because no separate generator for $\det a$ is adjoined to $A_1$, setting $\mathbf{1} \mapsto 1$ gives an injective evaluation map $A_d \hookrightarrow \mathcal{O}(H)$ (zero defining ideal, $I_d = 0$) identifying $A_d = \Sym^d(A_1)$ with the space of \emph{all} polynomials of total degree at most $d$ in the five algebraically independent coordinates $(a_{11}, a_{12}, a_{21}, a_{22}, b)$ on $H$, of exact dimension
+\begin{equation}\label{eq:qd}
+N_d := \dim_{\Q} A_d = \binom{d + 5}{5}.
+\end{equation}
+By Deligne~\cite[Theorem~2.3.5(ii)--(iii), \S3.2]{Del71} and~\cite[\S8.3]{Del74}, $H^1(E_\lambda)$ has pure weight $1$ and Hodge indices $\{0, 1\}$, while $H^1(\Gm, \{1, q\})$ sits in $0 \to \Q(0) \to H^1(\Gm, \{1, q\}) \to \Q(-1) \to 0$ with weights $\{0, 2\}$ and Hodge indices $\{0, 1\}$. Consequently, all weights of $A_d$ lie in $[0, 2d]$ and all Hodge indices lie in $[0, d]$, so we may take $a^* := 2d$ in~\cite[Proposition~7.1]{OAI-Mon26}, and $Y = (A_d^\vee)^\vee = A_d$ already has nonnegative Hodge indices with no Tate twist needed in~\cite[Theorem~6.1]{OAI-Mon26}.\footnote{Equivalently, $\bigwedge^{N_d - 1} A_d \cong A_d^\vee \otimes \det A_d$ realizes the orbit space directly as an effective tensor subquotient inside~\cite[\S8.1]{OAI-Mon26}, where $\det A_d$ is a Tate line and every $\Gamma$-translate acquires only a $2$-adic unit scalar, leaving the orbit module, saturation, index, and rational height unchanged.} Equip $A_d$ with its saturated integral monomial lattice $\Lambda_{A_d} = \Sym^d(\Lambda_{A_1})$ and $A_d^\vee$ with the dual lattice (\cite[\S3.3]{OAI-Sch26}), and let $e_0 \in \Lambda_{A_d}^\vee$ be the integral Betti covector given by evaluation at $1_H = (I_2, 0)$ (evaluating each basis monomial to $0$ or $1$), so that $(e_0 \circ L_g)(P) = P(g^{-1})$ for all $g \in H$.
+
+\subsection{Surjection criterion and full \texorpdfstring{$2$}{2}-adic monodromy}\label{subsec:monodromy}
+
+To show that the $2$-adic arithmetic monodromy fills the entire five-dimensional group $H$, we first isolate an elementary group-theoretic surjection criterion.
+
+\begin{lemma}[Surjection criterion for $\GL_2 \ltimes_{\det} \Ga$]\label{lem:surjection}
+Let $F$ be a field of characteristic $0$, and let $G \subseteq (\GL_2 \ltimes_{\det} \Ga)_F$ be a Zariski-closed subgroup such that:
+\begin{enumerate}
+\item the projection $\pr_1 : G \to \GL_{2,F}$, $(a, b) \mapsto a$, is surjective; and
+\item the projection $\pr_2 : G \to (\Gm \ltimes \Ga)_F$, $(a, b) \mapsto (\det a, b)$, is surjective.
+\end{enumerate}
+Then $G = (\GL_2 \ltimes_{\det} \Ga)_F$.
+\end{lemma}
+
+\begin{proof}
+Let $N := G \cap (\{I_2\} \times \Ga) = \ker(\pr_1)$. Since $\Ga$ is one-dimensional and $\operatorname{char} F = 0$, the only Zariski-closed subgroups of $\{I_2\} \times \Ga$ are $\{1\}$ and $\{I_2\} \times \Ga$. Suppose for contradiction that $N = \{1\}$. Then $\pr_1 : G \xrightarrow{\sim} \GL_{2,F}$ is an isomorphism of algebraic groups, giving a surjective homomorphism $\psi := \pr_2 \circ \pr_1^{-1} : \GL_{2,F} \twoheadrightarrow (\Gm \ltimes \Ga)_F$. Its restriction to the derived subgroup $\SL_{2,F} = [\GL_{2,F}, \GL_{2,F}]$ lands in $[(\Gm \ltimes \Ga)_F, (\Gm \ltimes \Ga)_F] = \{1\} \times \Ga$, which is abelian. Because $\SL_{2,F}$ is perfect ($[\SL_{2,F}, \SL_{2,F}] = \SL_{2,F}$), we obtain $\psi(\SL_{2,F}) = \{1\}$. Thus $\psi$ factors through the abelian quotient $\GL_{2,F}/\SL_{2,F} \cong \Gm$, contradicting that $(\Gm \ltimes \Ga)_F$ is non-abelian. Hence $N = \{I_2\} \times \Ga$, so $\dim G = 5$ and $G = (\GL_2 \ltimes_{\det} \Ga)_F$.
+\end{proof}
+
+We now divide into exhaustive cases according to the algebraicity of $\lambda$ and $q$: \textbf{Case~1} ($\lambda \notin \Qbar$), \textbf{Case~2A} ($\lambda \in \Qbar$ and $q \in \Qbar$), and \textbf{Case~2B} ($\lambda \in \Qbar$ and $q \notin \Qbar$). We eliminate Case~2A directly before treating Cases~1 and~2B together.
+
+\medskip\noindent\textbf{Case 2A ($\lambda \in \Qbar$ and $q \in \Qbar$).}
+Both the non-CM elliptic curve $E_\lambda$ and the unit $q \in \Qbar^\times$ ($0 < |q| < 1$) are defined over the number field $K_0 \subset \C$. Let $G_2 \subseteq H_{\Q_2}$ be the Zariski closure of the image of $\Gal(\overline{K_0}/K_0)$ on $(V_E \oplus V_{\tor}) \otimes \Q_2$. Since $E_\lambda/K_0$ is non-CM, Serre's open image theorem~\cite[\S4.4, Th\'eor\`eme~3]{Ser72} shows that the $2$-adic Galois image on $H_1(E_\lambda, \Z_2)$ is open in $\GL_2(\Z_2)$, so $\pr_1(G_2) = \GL_{2,\Q_2}$. Since $0 < |q| < 1$, $q$ is not a root of unity, so~\cite[Lemma~3.1]{OAI-Sch26} over $\Spec K_0$ gives $\pr_2(G_2) = (\Gm \ltimes \Ga)_{\Q_2}$. By Lemma~\ref{lem:surjection}, $G_2 = H_{\Q_2}$, which is connected of dimension $5$. Passing to the dual cohomological system $\mathcal{V} = H^1(E_\lambda) \oplus H^1(\Gm, \{1, q\})$ over $\Spec K_0$---which lies directly in~\cite[\S8.1]{OAI-Mon26}, has dual monodromy group $G_2^\vee \cong H_{\Q_2}$, and has comparison matrix $c_{\mathcal{V}} = (c_E^{-t}, c_{\tor}^{-t})$ generating the identical field $\Qbar(\omega_1, \omega_2, \eta_1, \eta_2, \theta, \log q)$ since $\det c_E = \det c_{\tor} = \theta$---Theorem~7.3 of~\cite{OAI-Mon26} gives
+\[
+\trdeg_{\Qbar} \Qbar\bigl(\omega_1,\; \omega_2,\; \eta_1,\; \eta_2,\; \theta,\; \log q\bigr) \ge \dim G_2^\vee = 5.
+\]
+However, $\theta = \eta_1\omega_2 - \eta_2\omega_1$ and $\log q = \theta(\omega_2/\omega_1)$ both lie in $\Qbar(\omega_1, \omega_2, \eta_1, \eta_2)$, whose transcendence degree is at most $4$, a contradiction. Thus Case~2A cannot occur. (In particular, this gives a six-line deduction of the non-CM case of the Mahler--Manin theorem~\cite{BDGP96} from Serre's open image theorem,~\cite[Lemma~3.1]{OAI-Sch26}, and~\cite[Theorem~7.3]{OAI-Mon26}.)
+
+\medskip\noindent\textbf{Cases 1 and 2B (distinguished transcendental coordinate $f \in \{\lambda, q\}$).}
+Set $f := \lambda$ in \textbf{Case~1} ($\lambda \notin \Qbar$) and $f := q$ in \textbf{Case~2B} ($\lambda \in \Qbar$ non-CM, $q \notin \Qbar$). Assume for contradiction that $d_W = \dim W \le 4$; note $d_W \ge 1$ because $f(x) \notin \Qbar$. Let $Z_k/K_k \to W$ be the sequence of smooth geometrically integral varieties over number fields $K_k \subset \C$ ($[K_k : \Q] = k^{o(1)}$, $i \in K_k$, $K_0 \subseteq K_k$) provided by~\cite[Proposition~2.1, \S\S4.1--4.2]{OAI-Mon26} for the fixed base $(W, x, f)$ with respect to the single fixed spreading of $(W, U, A_d^\vee)$ chosen in Section~\ref{subsec:mean-order} (which depends only on $W, U, A_d^\vee$ and not on $k$). Each $Z_k$ carries a fine sheet $S_k$ with $\sup_{w \in S_k} \|w - x\| = o(e^{-Ck})$ for every fixed $C > 0$, joined to its coarse sheet in the common marking $\mathcal{U}$, with $f|_{S_k}$ submersive (hence $f$ nonconstant on $Z_k$). Write $\Gamma_k \subset H(\Z_2)$ for the image of $\pi_1^{\arith}(Z_k/K_k)$ on the marked $2$-adic lattices and $G_{2,k} := \overline{\Gamma_k}^{\Zar} \subseteq H_{\Q_2}$.
+
+\begin{proposition}[Full $2$-adic monodromy at every large scale]\label{prop:full-monodromy}
+For all sufficiently large $k$, we have $G_{2,k} = H_{\Q_2}$; in particular, $G_{2,k}$ is connected of dimension $5$.
+\end{proposition}
+
+\begin{proof}
+We verify the two hypotheses of Lemma~\ref{lem:surjection} for $G_{2,k}$.
+
+\emph{(1) $\pr_1(G_{2,k}) = \GL_{2,\Q_2}$.}
+Because $Z_k/K_k$ is geometrically integral, the natural homomorphism $\pi_1^{\arith}(Z_k/K_k) \twoheadrightarrow \Gal(\overline{K_k}/K_k)$ is surjective.
+
+In Case~1 ($f = \lambda$ nonconstant on $Z_k$), choose an irreducible algebraic curve $C \subset Z_{k,\C}$ on which $\lambda$ is nonconstant; normalizing $C$ and deleting finitely many points yields a smooth connected curve mapping finite \'etale over a Zariski-open subset of $\PP^1_\C \setminus \{0, 1, \infty\}$. Since deleting finitely many points from $\PP^1_\C \setminus \{0, 1, \infty\}$ induces a surjection on topological fundamental groups, the image of $\pi_1(Z_{k,\C})$ in the monodromy of $E_\lambda \to \PP^1_\C \setminus \{0, 1, \infty\}$ has finite index. In a suitable integral basis of $H_1(E_\lambda, \Z)$, the classical Legendre $\Gamma(2)$ monodromy contains the two unipotent matrices $U_0 = \begin{pmatrix} 1 & 2 \\ 0 & 1 \end{pmatrix}$ and $U_1 = \begin{pmatrix} 1 & 0 \\ -2 & 1 \end{pmatrix}$ (see e.g.~\cite[Lemma~16]{Sti15}). Finite index places $U_0^m$ and $U_1^m$ in the geometric monodromy on $Z_{k,\C}$ for some integer $m \ge 1$. Over $\Q_2$, the cyclic subgroups $\langle U_0^m \rangle$ and $\langle U_1^m \rangle$ are Zariski-dense in their one-parameter unipotent root subgroups, whose Lie generators and bracket span $\mathfrak{sl}_{2,\Q_2}$; hence $\SL_{2,\Q_2} \subseteq \pr_1(G_{2,k})$. Because $K_k$ is a number field and $\pi_1^{\arith}(Z_k/K_k) \twoheadrightarrow \Gal(\overline{K_k}/K_k)$, the arithmetic cyclotomic determinant $\det(\Gamma_k) \subseteq \Z_2^\times$ is infinite, forcing $\pr_1(G_{2,k}) = \GL_{2,\Q_2}$.
+
+In Case~2B ($\lambda \in \Qbar$ fixed non-CM), since $K_k$ is a number field containing $K_0$, Serre's open image theorem~\cite[\S4.4, Th\'eor\`eme~3]{Ser72} implies that the image of $\Gal(\overline{K_k}/K_k)$ on $H_1(E_\lambda, \Z_2)$ is open in $\GL_2(\Z_2)$, hence Zariski-dense in $\GL_{2,\Q_2}$. Surjectivity of $\pi_1^{\arith}(Z_k/K_k) \twoheadrightarrow \Gal(\overline{K_k}/K_k)$ again gives $\pr_1(G_{2,k}) = \GL_{2,\Q_2}$.
+
+\emph{(2) $\pr_2(G_{2,k}) = (\Gm \ltimes \Ga)_{\Q_2}$.}
+In both cases, $q$ is not a root of unity in $K_k(Z_k)^\times$ for all sufficiently large $k$: if $q^N = 1$ in $K_k(Z_k)$ for some $N \ge 1$, then $|q(w)| = 1$ for every $w \in S_k$, contradicting $\sup_{w \in S_k} |q(w) - q(x)| \to 0$ as $k \to \infty$ together with $0 < |q(x)| = e^{-2\pi\Impart\tau} < 1$. By~\cite[Lemma~3.1]{OAI-Sch26}, $\pr_2(G_{2,k}) = (\Gm \ltimes \Ga)_{\Q_2}$.
+
+Lemma~\ref{lem:surjection} now yields $G_{2,k} = H_{\Q_2}$ for all sufficiently large $k$.
+\end{proof}
+
+\subsection{Quantifier order, fixed transverse jet filtration, and mean-order contradiction}\label{subsec:mean-order}
+
+We now complete the proof of Theorem~\ref{thm:main}, fixing all exponents, integers, and spreadings strictly before letting $k \to \infty$.
+
+\medskip\noindent\textbf{Step 1 (Exponents and integers on the fixed base $W$).}
+Let $\gamma, \alpha_0 \in (0, 1)$ be the constants from~\cite[\S\S4.1--4.2]{OAI-Mon26} for the fixed smooth affine base $(W, x, f)$ with its fixed \'etale coordinates $(u_1, \dots, u_{d_W})$ over $K_0$; we keep $W$ fixed throughout. Choose $\alpha, \beta_-, \beta_+$ satisfying
+\[
+\alpha_0 < \alpha < 1, \qquad
+\max\bigl\{\gamma,\; \tfrac{7}{10},\; \tfrac{1+\alpha}{2}\bigr\} < \beta_- < \beta_+ < 1.
+\]
+This fixes $\eta_0 = \eta_0(\beta_+) \in (0, 1)$ in~\cite[Proposition~7.1]{OAI-Mon26}, independently of rank and of $(d, n_0)$. Fix the positive integers
+\[
+L_0 := \left\lfloor \frac{3 - \eta_0}{\eta_0} \right\rfloor + 1 > \frac{3 - \eta_0}{\eta_0}, \qquad
+d > \frac{L_0^5}{L_0 - \frac{3 - \eta_0}{\eta_0}}, \qquad
+n_0 := L_0 d.
+\]
+
+\medskip\noindent\textbf{Step 2 (Enlarged fixed system $U$ and Griffiths-transverse jet filtration).}
+Let $\mathcal{T}$ be the finite set of monomials $\mu$ of degree $< n_0$ in the fixed \'etale coordinates $(u_1, \dots, u_{d_W})$ (including $1$). Enlarging $A_d$ by low-degree monomial copies so that the jet map is surjective everywhere on $W$ (\cite[\S5.1]{OAI-Sch26}), form the fixed compatibly presented system
+\[
+U := A_d \oplus A_d^{\mathcal{T}}
+\]
+on $W$ with direct-sum saturated Betti lattice. Writing $v_{\dR} = L_{c(w)} v_B$ for the Betti-to-de Rham comparison on $U$ and $v_\sigma := L_{\sigma(w)}^{-1} v_{\dR}$ for coordinates in the algebraic $\sigma$-frame on $U$, define the algebraic linear functional
+\[
+\psi_w\bigl(P,\; (P_\mu)_{\mu \in \mathcal{T}}\bigr) := P(1_H) + \sum_{\mu \in \mathcal{T}} \mu(w)\, P_\mu(1_H).
+\]
+For $1 \le j \le n_0$, define $F^j(p) \subset U_{\dR, p}$ as the subspace of vectors at $p$ whose local horizontal extension (expressed in the $\sigma$-frame at $w$) paired with $\psi_w$ vanishes to order at least $j$ at $w = p$ (setting $F^j = U_{\dR}$ for $j \le 0$ and $F^j = 0$ for $j > n_0$), and write $F_{\std}^\bullet(p) := L_{\sigma(p)}^{-1} F^\bullet(p)$ for this algebraic flag in the $\sigma$-frame (so $F^\bullet(p) = L_{\sigma(p)} F_{\std}^\bullet(p)$). As in~\cite[\S5.1]{OAI-Sch26}:
+\begin{itemize}
+\item Because the Gauss--Manin connections on $H^1_{\dR}(E_\lambda)$ (the Picard--Fuchs connection) and $H^1_{\dR}(\Gm, \{1, q\})$, together with the section $\sigma$, are algebraic over $K_0$ on $W$, the defining rows of $F^j(p)$ (the dual covariant derivatives of $\psi_w$ through order $j - 1$) are algebraic over $K_0$.
+\item A horizontal section with $\sigma$-frame coordinate $P$ at $p$ has Betti coordinate $L_{c(p)^{-1}\sigma(p)} P$, hence $\sigma$-frame coordinate $L_{\sigma(w)^{-1}c(w)c(p)^{-1}\sigma(p)} P = L_{\Phi(w)^{-1}\Phi(p)} P$ at $w$; evaluating at $1_H$ gives $P(\Phi_p(w))$ (an identity relying solely on flatness of Betti sections, hence valid verbatim for the varying family $E_\lambda \to W$).
+\item Setting $P = 0$ and choosing constant $P_\mu = c_\mu \mathbf{1}^d$ (since the monomials $\mu \in \mathcal{T}$ span $\mathcal{O}_{W,p}/\mathfrak{m}_p^j$) shows that $(P, (P_\mu)) \mapsto \bigl(P \circ \Phi_p + \sum_{\mu \in \mathcal{T}} \mu\,(P_\mu \circ \Phi_p)\bigr) \bmod \mathfrak{m}_p^j$ into the truncated jet ring $\mathcal{O}_{W,p}^{\mathrm{an}}/\mathfrak{m}_p^j \cong \mathcal{O}_{W,p}/\mathfrak{m}_p^j$ is surjective everywhere on $W$; hence each $F^j$ is an algebraic subbundle of $U_{\dR}$ on $W$, and differentiating pairing identities yields Griffiths transversality $\nabla(F^j) \subseteq F^{j-1} \otimes \Omega^1_W$.
+\end{itemize}
+
+\medskip\noindent\textbf{Step 3 (Fixed chain and mean-order upper bound).}
+Consider the constant rational chain $B_0 := 0 \subset B_1 := A_d \oplus 0 \subset U$ with quotient $Q := B_1/B_0 = A_d$ of rank $N_d = \binom{d+5}{5}$. Using $F_{\std}^\bullet(p)$ as the replacement active flag on $U$ (justified in~(2) below), intersecting $F_{\std}^j(p)$ with $B_{1,\C} = A_{d,\C} \oplus 0$ sets every $P_\mu = 0$ and produces the induced flag
+\[
+(F'_p)^j = \bigl\{P \in A_{d,\C} : P \circ \Phi_p \in \mathfrak{m}_p^j\bigr\}
+= \ker\Bigl(A_{d,\C} \xrightarrow{\;\Phi_p^*\;} \mathcal{O}_{W,p}/\mathfrak{m}_p^j\Bigr) \qquad (1 \le j \le n_0).
+\]
+Fix once and for all the single spreading over the original base $W$ required by~\cite[Theorems~5.5 and~6.1]{OAI-Mon26} for $U$ and $A_d^\vee$ before forming $Z_k/K_k$ and $\Gamma_k$. For the finitely many indices $1 \le j \le n_0$, the algebraic intersection ranks $\dim_\C (F_{\std}^j(p) \cap B_{1,\C})$ attain their generic values on a nonempty Zariski-open subset $W^\circ \subseteq W$ containing the generic point $x$; fix a compact neighborhood $K_x \subset W^\circ(\C)$ of $x$ inside a simultaneous trivialization of $F_{\std}^\bullet$ and $F_{\std}^\bullet \cap B_1$ on $W^\circ$. Since $\sup_{w \in S_k} \|w - x\| = o(e^{-Ck})$ for every fixed $C > 0$, every sufficiently late fine sheet $S_k$ lies inside $K_x$. We verify all three hypotheses of~\cite[Proposition~7.1]{OAI-Mon26} (cf.~\cite[\S6.1]{OAI-Sch26}):
+
+\begin{enumerate}
+\item \emph{Chain and weights:} $B_0 = 0 \subset B_1 = A_d \oplus 0$ is fixed, integral (height $O(1)$), $\Gamma_k$-stable, and a sub-MHS at every point of $W$, with quotient $Q = A_d$ of rank $N_d = \binom{d+5}{5}$ and weights and Hodge indices bounded by $a^* = 2d$.
+\item \emph{Active and dormant frames:} In Betti coordinates, the pullback active flag $L_{c(p)}^{-1} F^\bullet(p) = L_{\Phi(p)} F_{\std}^\bullet(p)$ differs from the algebraic $\sigma$-frame flag $F_{\std}^\bullet(p)$ by $O(\|p - x\|) = o(e^{-Ck})$ uniformly on $S_k$ for every fixed $C > 0$ (since $\Phi(x) = 1_H$). On $K_x \subset W^\circ(\C)$, the fixed algebraic subbundles $F_{\std}^\bullet(p)$ and $B_1 \subset U$ admit a simultaneously adapted frame on all of $U$ whose matrix and inverse are bounded by $O(1) \le \exp(O(k^\gamma))$. On the dormant side,~\cite[\S5.2b, p.~31]{OAI-Mon26} constructs uniformly bounded Hodge frames via Deligne's functorial splitting $I^{p,q}$.
+\item \emph{Orbit spanning and packets:} The integral covector $e_0 \in \Lambda_{A_d}^\vee$ kills $(F'_p)^1 = \{P \in A_{d,\C} : P(1_H) = 0\}$ everywhere on $W$. By Proposition~\ref{prop:full-monodromy}, $G_{2,k} = H_{\Q_2}$ for all large $k$. Because $(e_0 \circ L_g)(P) = P(g^{-1})$ and $\Gamma_k^{-1}$ is Zariski-dense in $H$, any $P \in A_d \otimes \Q_2$ killed by $\langle \Gamma_k e_0 \rangle_{\Q_2}$ vanishes identically on $H$, forcing $P = 0$ (since $I_d = 0$). Hence $\langle \Gamma_k e_0 \rangle_{\Q_2} = A_d^\vee \otimes \Q_2$. Applying~\cite[Theorem~6.1]{OAI-Mon26} to $A_d^\vee$ with $e_0$ yields
+\[
+\bigl[\Lambda_{A_d}^\vee \otimes \Z_2 : \langle \Gamma_k e_0 \rangle_{\Z_2}\bigr] \le k^{o(1)}.
+\]
+By Nakayama's lemma modulo $2$, choose $N_d$ translates $e_0 \circ L_{g_i}$ ($g_i \in \Gamma_k$, $1 \le i \le N_d$) generating $\langle \Gamma_k e_0 \rangle_{\Z_2}$. Fix $\varepsilon > 0$ with $\varepsilon (\rk U)^2 < \alpha - \alpha_0$ and set $m := \lfloor \varepsilon \log_2 k \rfloor$. The connected finite \'etale cover of $Z_k$ corresponding to the $\Gamma_k$-orbit of a marked lattice basis of $U$ modulo $2^m$ has degree $M_k \le 2^{m(\rk U)^2} \le k^{\varepsilon(\rk U)^2}$. Applying~\cite[Lemma~4.2]{OAI-Mon26} on the fine sheet produces one closed point with $N_d + 1$ packets (for the original marking and $N_d$ lifts realizing coset representatives $\tilde{g}_i \in \Gamma_k$ with $\tilde{g}_i \equiv g_i \pmod{2^m}$) satisfying $(1 + h_{\mathrm{pkt}} + \log k)/\delta \le M_k k^{\alpha_0} \le k^\alpha$. Since $[\Lambda_{A_d}^\vee \otimes \Z_2 : \langle \Gamma_k e_0 \rangle_{\Z_2}] \le k^{o(1)} < 2^{m-1}$ for all sufficiently large $k$ (as $2^m \ge \frac{1}{2}k^\varepsilon$), Nakayama's lemma implies $\langle e_0 \circ L_{\tilde{g}_i} \rangle_{\Z_2} = \langle \Gamma_k e_0 \rangle_{\Z_2}$, preserving the subpower index bound.
+\end{enumerate}
+
+Therefore,~\cite[Proposition~7.1]{OAI-Mon26} (with $a^* = 2d$) provides points $p_k \in S_k$ satisfying
+\begin{equation}\label{eq:mean-upper}
+\limsup_{k \to \infty} \frac{h(F'_{p_k})}{N_d} \le \frac{3 - \eta_0}{2\eta_0} \cdot 2d = \frac{3 - \eta_0}{\eta_0}\, d.
+\end{equation}
+
+\medskip\noindent\textbf{Step 4 (Exact hockey-stick lower bound and contradiction).}
+Since $d_W = \dim W \le 4$, at every $p \in W(\C)$ and every $1 \le j \le n_0$, the kernel $(F'_p)^j = \ker(A_{d,\C} \to \mathcal{O}_{W,p}/\mathfrak{m}_p^j)$ has codimension at most
+\[
+\dim_{\C}\bigl(\mathcal{O}_{W,p}/\mathfrak{m}_p^j\bigr) = \binom{j - 1 + d_W}{d_W} \le \binom{j + 3}{4}.
+\]
+Summing over $1 \le j \le n_0 = L_0 d$ and applying the hockey-stick identity $\sum_{j=1}^{n_0} \binom{j+3}{4} = \binom{n_0 + 4}{5}$ gives
+\[
+h(F'_p) = \sum_{j=1}^{n_0} \dim_{\C} (F'_p)^j \ge n_0 N_d - \sum_{j=1}^{n_0} \binom{j + 3}{4} = L_0 d\, N_d - \binom{L_0 d + 4}{5}.
+\]
+Since $L_0 \ge 1$ and $d \ge 1$, every factor obeys $L_0 d + 4 - s \le L_0(d + 5 - s)$ for $0 \le s \le 4$, whence
+\[
+\frac{\binom{L_0 d + 4}{5}}{\binom{d + 5}{5}} = \prod_{s=0}^{4} \frac{L_0 d + 4 - s}{d + 5 - s} \le L_0^5.
+\]
+Dividing by $N_d = \binom{d+5}{5}$ yields, at every $p_k \in S_k$,
+\[
+\frac{h(F'_{p_k})}{N_d} \ge L_0 d - L_0^5 > \frac{3 - \eta_0}{\eta_0}\, d
+\]
+by our choice of $d > L_0^5 / \bigl(L_0 - \frac{3 - \eta_0}{\eta_0}\bigr)$, contradicting~\eqref{eq:mean-upper}. Hence $d_W = \trdeg_{\Qbar} F_1 \ge 5$, completing the proof of Theorem~\ref{thm:main}.
+
+\section{Five Arithmetic Consequences and Zeros of \texorpdfstring{$E_2$}{E2}}\label{sec:corollaries}
+
+We now deduce the five arithmetic corollaries announced in Section~\ref{sec:intro}. Figure~\ref{fig:e2-zeros} depicts the geometry of the zeros of $E_2$ in $\HH$ relative to the standard fundamental domain, Ford circles, and CM points.
+
+\begin{figure}[ht]
+\centering
+\resizebox{0.72\textwidth}{!}{\begin{tikzpicture}[
+    >=Latex,
+    font=\small,
+    e2star/.style={star, star points=5, star point ratio=2.25,
+      fill=green!68!lime!80!black, draw=black, line width=0.80pt, inner sep=2.25pt},
+    e2starhalo/.style={star, star points=5, star point ratio=2.25,
+      fill=white, draw=white, line width=1.6pt, inner sep=2.7pt},
+    e2dot/.style={circle, fill=green!58!teal!88, draw=black, line width=0.55pt, inner sep=1.65pt},
+    e2small/.style={circle, fill=green!58!teal!88, draw=black, line width=0.45pt, inner sep=1.1pt},
+    cmdiam/.style={diamond, fill=red!68!black, draw=black, line width=0.55pt, inner sep=1.55pt}
+]
+\begin{scope}[scale=4.60]
+  \begin{scope}
+    \clip (-0.96, 0.00) rectangle (0.96, 2.28);
+
+    \fill[black!3] (-0.96, 0.00) rectangle (0.96, 2.28);
+
+    \fill[blue!7!white]
+      (-0.5, 2.28) -- (-0.5, 0.866025)
+      arc[start angle=120, end angle=60, radius=1]
+      -- (0.5, 2.28) -- cycle;
+
+    \fill[green!55!teal!28] (-0.5, 1.885) rectangle (0.5, 1.935);
+    \draw[green!35!black, densely dashed, line width=0.75pt] (-0.5, 1.90986) -- (0.5, 1.90986);
+
+    \draw[fill=green!14!white, draw=green!42!black!70, line width=0.55pt] (-1.0, 0.5) circle (0.5);
+    \draw[fill=green!14!white, draw=green!42!black!70, line width=0.55pt] ( 1.0, 0.5) circle (0.5);
+    \draw[fill=green!16!white, draw=green!35!black, line width=0.95pt] (0.0, 0.5) circle (0.5);
+    \draw[fill=green!16!white, draw=green!35!black, line width=0.80pt] (-0.5, 0.125) circle (0.125);
+    \draw[fill=green!16!white, draw=green!35!black, line width=0.80pt] ( 0.5, 0.125) circle (0.125);
+    \draw[fill=green!16!white, draw=green!35!black, line width=0.65pt] (-0.33333, 0.05556) circle (0.05556);
+    \draw[fill=green!16!white, draw=green!35!black, line width=0.65pt] ( 0.33333, 0.05556) circle (0.05556);
+    \draw[fill=green!16!white, draw=green!35!black, line width=0.65pt] (-0.66667, 0.05556) circle (0.05556);
+    \draw[fill=green!16!white, draw=green!35!black, line width=0.65pt] ( 0.66667, 0.05556) circle (0.05556);
+    \draw[fill=green!16!white, draw=green!35!black, line width=0.55pt] (-0.25, 0.03125) circle (0.03125);
+    \draw[fill=green!16!white, draw=green!35!black, line width=0.55pt] ( 0.25, 0.03125) circle (0.03125);
+    \draw[fill=green!16!white, draw=green!35!black, line width=0.55pt] (-0.75, 0.03125) circle (0.03125);
+    \draw[fill=green!16!white, draw=green!35!black, line width=0.55pt] ( 0.75, 0.03125) circle (0.03125);
+    \draw[fill=green!16!white, draw=green!35!black, line width=0.45pt] (-0.20, 0.02) circle (0.02);
+    \draw[fill=green!16!white, draw=green!35!black, line width=0.45pt] ( 0.20, 0.02) circle (0.02);
+    \draw[fill=green!16!white, draw=green!35!black, line width=0.45pt] (-0.40, 0.02) circle (0.02);
+    \draw[fill=green!16!white, draw=green!35!black, line width=0.45pt] ( 0.40, 0.02) circle (0.02);
+
+    \draw[black!78, line width=1.05pt] (-0.5, 0.866025) -- (-0.5, 2.28);
+    \draw[black!78, line width=1.05pt] ( 0.5, 0.866025) -- ( 0.5, 2.28);
+    \draw[black!78, line width=1.05pt] (-0.5, 0.866025) arc[start angle=120, end angle=60, radius=1];
+    \draw[black!28, dotted, line width=0.65pt] (0.0, 0.0) -- (0.0, 2.28);
+
+    \draw[->, green!25!black, line width=1.05pt, densely dashed]
+      (0.045, 0.545) .. controls (0.31, 0.96) and (0.31, 1.52) .. (0.04, 1.89);
+
+  \end{scope}
+
+  \draw[thick] (-0.96, 0.00) -- (0.96, 0.00);
+  \draw[black!45, thin] (-0.96, 0.00) rectangle (0.96, 2.28);
+
+  \foreach \x/\lbl in {-0.5/$-\tfrac{1}{2}$, -0.33333/$-\tfrac{1}{3}$, 0/$0$, 0.33333/$\tfrac{1}{3}$, 0.5/$\tfrac{1}{2}$} {
+    \draw[thick] (\x, 0.00) -- (\x, -0.028);
+    \node[anchor=north, font=\scriptsize] at (\x, -0.036) {\lbl};
+  }
+  \node[anchor=north, font=\footnotesize] at (0.0, -0.155) {$\operatorname{Re}\tau$};
+
+  \foreach \y/\lbl in {0.5/$\tfrac{1}{2}$, 1.0/$1$, 1.5/$\tfrac{3}{2}$, 1.90986/$\tfrac{6}{\pi}$, 2.0/$2$} {
+    \draw[thick] (-0.96, \y) -- (-0.988, \y);
+    \node[anchor=east, font=\scriptsize] at (-0.996, \y) {\lbl};
+  }
+  \node[rotate=90, anchor=south, font=\footnotesize] at (-1.14, 1.14) {$\operatorname{Im}\tau$};
+
+  \node[e2starhalo] at (0.0, 0.52352) {};
+  \node[e2star] (rho0) at (0.0, 0.52352) {};
+  \node[circle, fill=white, draw=green!28!black, line width=1.15pt, inner sep=2.0pt] (invrho0) at (0.0, 1.91014) {};
+
+  \node[e2dot] at (-0.5, 0.13092) {};
+  \node[e2dot] at ( 0.5, 0.13092) {};
+  \node[e2dot] at (-0.333326, 0.058182) {};
+  \node[e2dot] at ( 0.333326, 0.058182) {};
+  \node[e2dot] at (-0.666674, 0.058182) {};
+  \node[e2dot] at ( 0.666674, 0.058182) {};
+  \node[e2small] at (-0.25000, 0.03272) {};
+  \node[e2small] at ( 0.25000, 0.03272) {};
+  \node[e2small] at (-0.75000, 0.03272) {};
+  \node[e2small] at ( 0.75000, 0.03272) {};
+  \node[e2small] at (-0.20000, 0.02094) {};
+  \node[e2small] at ( 0.20000, 0.02094) {};
+  \node[e2small] at (-0.40000, 0.02095) {};
+  \node[e2small] at ( 0.40000, 0.02095) {};
+
+  \node[cmdiam] at ( 0.0, 1.00000) {};
+  \node[cmdiam] at (-0.5, 0.86603) {};
+  \node[cmdiam] at ( 0.5, 0.86603) {};
+  \node[cmdiam] at ( 0.0, 1.41421) {};
+  \node[cmdiam] at ( 0.0, 1.73205) {};
+  \node[cmdiam] at ( 0.0, 2.00000) {};
+  \node[cmdiam] at (-0.5, 1.32288) {};
+  \node[cmdiam] at ( 0.5, 1.32288) {};
+
+  \node[font=\footnotesize\bfseries, text=blue!45!black, align=center] at (-0.27, 1.46)
+    {Standard\\[-1pt]domain $\mathcal{F}$\\[-1pt]{\scriptsize (zero-free}\\[-2pt]{\scriptsize for $E_2$)}};
+
+  \node[anchor=north east, font=\scriptsize, text=green!22!black, align=left,
+        fill=white, fill opacity=0.92, text opacity=1, inner sep=1.8pt, rounded corners=2pt,
+        draw=green!35!black!45, very thin]
+    at (0.94, 2.25) {Fund.-domain reps $\gamma_{a/c}\rho_{a/c}$:\\[-1pt]$|\operatorname{Im} z - 6/\pi| < 2.83\times 10^{-4}$\\[-1pt]{\tiny (strip width exaggerated)}};
+  \draw[->, thin, green!30!black] (0.14, 2.03) -- (0.035, 1.925);
+
+  \node[anchor=west, font=\scriptsize, text=green!22!black, align=left,
+        fill=white, fill opacity=0.90, text opacity=1, inner sep=2pt, rounded corners=2pt]
+    at (0.535, 1.66) {$\tau\mapsto -1/\tau$\\[-1pt]sends $\rho_{0/1}$ to\\[-1pt]$1.9101\ldots i$};
+  \draw[->, thin, green!25!black] (0.535, 1.60) -- (0.255, 1.50);
+
+  \node[font=\scriptsize\bfseries, text=green!20!black, align=center,
+        fill=green!16!white, fill opacity=0.90, text opacity=1, inner sep=1.2pt]
+    at (-0.11, 0.74) {$\rho_{0/1}\approx 0.52352\,i$\\[-1pt]{\normalfont\scriptsize highest $E_2$-zero}};
+  \draw[->, thin, green!25!black] (-0.06, 0.665) -- (-0.015, 0.562);
+
+  \node[font=\scriptsize, text=green!28!black, align=center] at (0.0, 0.25)
+    {Ford circle $C_{0/1}$\\[-1pt]{\scriptsize (unique zero per $C_{a/c}$)}};
+
+  \node[anchor=west, font=\scriptsize, text=green!25!black] at (0.56, 0.34) {$\rho_{1/2}$};
+  \draw[->, thin, green!28!black] (0.58, 0.30) -- (0.512, 0.16);
+
+  \node[anchor=south east, font=\scriptsize, text=red!65!black] at (-0.02, 1.02) {$i$};
+  \node[anchor=east, font=\scriptsize, text=red!65!black, fill=white, fill opacity=0.78, text opacity=1, inner sep=1pt] at (-0.55, 0.885) {$e^{2\pi i/3}$};
+  \node[anchor=west, font=\scriptsize, text=red!65!black, fill=white, fill opacity=0.78, text opacity=1, inner sep=1pt] at ( 0.55, 0.885) {$e^{\pi i/3}$};
+  \node[anchor=east, font=\scriptsize, text=red!65!black] at (-0.535, 1.323) {$-\tfrac{1}{2}+\tfrac{\sqrt{7}}{2}i$};
+  \node[anchor=west, font=\scriptsize, text=red!65!black] at ( 0.535, 1.323) {$\tfrac{1}{2}+\tfrac{\sqrt{7}}{2}i$};
+  \node[anchor=east, font=\scriptsize, text=red!65!black] at (-0.03, 2.00) {$2i$};
+  \node[anchor=west, font=\scriptsize, text=red!65!black] at ( 0.03, 1.41) {$i\sqrt{2}$};
+  \node[anchor=east, font=\scriptsize, text=red!65!black] at (-0.03, 1.73) {$i\sqrt{3}$};
+\end{scope}
+
+\path (5.45, 0);
+
+\begin{scope}[shift={(-4.42, -1.48)}]
+  \node[e2star, inner sep=1.7pt] at (0.00, 0.00) {};
+  \node[e2dot, inner sep=1.4pt] at (0.35, 0.00) {};
+  \node[anchor=west, font=\scriptsize, align=left] at (0.56, 0.00)
+    {$E_2$-zeros $\rho_{a/c}$ (\textbf{non-CM, transcendental, $\operatorname{trdeg}=5$}, Cor.~\ref{cor:e2-zeros})};
+
+  \node[cmdiam, inner sep=1.35pt] at (0.18, -0.56) {};
+  \node[anchor=west, font=\scriptsize, align=left] at (0.56, -0.66)
+    {CM points (imaginary quadratic: $\operatorname{trdeg}=3$ sharp, Nesterenko~\cite{Nes96};\\[-1pt]\textcolor{red!65!black}{\textbf{disjoint from all $E_2$-zeros}})};
+\end{scope}
+\end{tikzpicture}}
+\caption{Conformal plot of the upper half-plane $\HH$ showing the zero-free standard fundamental domain $\mathcal{F}$, Ford circles $C_{a/c}$, computed zeros $\rho_{a/c}$ of $E_2$ (\cite[Theorem~1.1]{IJT14}, \cite[Theorem~3.1]{WY14}; for $c \ge 3$, $\operatorname{Re}\rho_{a/c}$ lies near but strictly away from $a/c$, e.g.\ $\operatorname{Re}\rho_{-1/3} \approx -0.333326 \neq -\tfrac{1}{3}$), the inversion $\tau \mapsto -1/\tau$ mapping $\rho_{0/1}$ (and more generally $\gamma_{a/c} \in \SL_2(\Z)$ sending $a/c \mapsto \infty$ for $\rho_{a/c}$) into the thin strip of fundamental-domain representatives $|\Impart z - 6/\pi| < 2.83 \times 10^{-4}$ (\cite[Theorem~5.1]{WY14}), and disjoint CM points (red diamonds). Corollary~\ref{cor:e2-zeros} proves that every zero $\rho_{a/c}$ is transcendental and that the five numbers in Corollary~\ref{cor:e2-zeros}(2) generate a field of transcendence degree $5$.}
+\label{fig:e2-zeros}
+\end{figure}
+
+We begin with the three five-generator specializations obtained by fixing one algebraic coordinate in Theorem~\ref{thm:main}: first an algebraic point $\tau$, next an algebraic nome $q$, and then an algebraic curve $E/\Qbar$.
+
+\begin{corollary}[Non-CM algebraic $\tau$ and algebraic quasi-period ratios]\label{cor:alg-tau}
+For every non-CM algebraic number $\tau \in \Qbar \cap \HH$, the five numbers
+\[
+e^{2\pi i \tau},\qquad \pi,\qquad E_2(\tau),\qquad E_4(\tau),\qquad E_6(\tau)
+\]
+are algebraically independent over $\Qbar$. Equivalently, the five numbers $e^{2\pi i \tau}, \pi, j(\tau), j'(\tau), j''(\tau)$ are algebraically independent over $\Qbar$. In particular, $\pi E_2(\tau) \notin \Qbar$, and every oriented elliptic lattice with period ratio $\tau$ has transcendental quasi-period ratio $[\eta_1 : \eta_2] \notin \PP^1(\Qbar)$ (settling~\cite[Conjecture~12.1]{Seb26}).
+\end{corollary}
+
+\begin{proof}
+The five-fold algebraic independence follows immediately from~\eqref{eq:main-eisenstein} and~\eqref{eq:main-j} in Theorem~\ref{thm:main}, since $\tau \in \Qbar$ contributes $0$ to the transcendence degree. In particular, $E_2(\tau) \neq 0$ and $\pi E_2(\tau) \notin \Qbar$. For any oriented lattice $\Lambda = \Z\omega_1 + \Z\omega_2$ with $\omega_2/\omega_1 = \tau$, Legendre's relation~\eqref{eq:legendre-rel} and~\eqref{eq:eisenstein-weierstrass} give $\omega_1\eta_1 = \frac{\pi^2}{3} E_2(\tau) \neq 0$ and $\eta_2/\eta_1 = \tau - 6i/(\pi E_2(\tau))$ (cf.~\cite[Proposition~12.2]{Seb26}), whence $\eta_2/\eta_1 \notin \Qbar$ and $[\eta_1 : \eta_2] \notin \PP^1(\Qbar)$.
+\end{proof}
+
+Passing instead to an algebraic nome $0 < |q| < 1$ (such as $q = 1/2$) upgrades the theorems of Barr\'e-Sirieix--Diaz--Gramain--Philibert~\cite{BDGP96} and Nesterenko~\cite{Nes96} to full five-fold algebraic independence.
+
+\begin{corollary}[Algebraic nome $q$]\label{cor:alg-q}
+For every algebraic number $q \in \Qbar$ with $0 < |q| < 1$, fix a lift $\tau \in \HH$ with $e^{2\pi i \tau} = q$ (so $\log q := 2\pi i \tau$) and write $E_{2k}(q) := E_{2k}(\tau)$, $j(q) := j(\tau)$, $j'(q) := j'(\tau)$, and $j''(q) := j''(\tau)$. Then the five numbers
+\[
+\pi,\qquad \log q,\qquad E_2(q),\qquad E_4(q),\qquad E_6(q)
+\]
+(equivalently $\pi, \log q, j(q), j'(q), j''(q)$, or the corresponding logarithmic $q$-derivatives $Dj, D^2 j$) are algebraically independent over $\Qbar$.
+\end{corollary}
+
+\begin{proof}
+First, $\tau$ is necessarily non-CM: if $\tau$ were imaginary quadratic, then $2\tau \in \Qbar \setminus \Q$, so $q = e^{2\pi i \tau} = (-1)^{2\tau}$ (with $\log(-1) = i\pi$) would be transcendental by the Gel'fond--Schneider theorem~\cite{Gel34,Sch35}, contradicting $q \in \Qbar$. Since $q \in \Qbar$ and $\Qbar(\pi, \tau) = \Qbar(\pi, \log q)$, Theorem~\ref{thm:main} yields $\trdeg_{\Qbar}\Qbar(\pi, \log q, E_2(q), E_4(q), E_6(q)) \ge 5$, proving algebraic independence of all five numbers (and of $\pi, \log q, j(q), j'(q), j''(q)$ by Lemma~\ref{lem:field-equiv}(2); conversion between $\tau$-derivatives and logarithmic $q$-derivatives is invertible over $\Qbar(\pi)$).
+\end{proof}
+
+Specializing the geometric formulation~\eqref{eq:main-periods} to a fixed non-CM elliptic curve defined over $\Qbar$ gives the algebraic independence of its Tate nome from its periods and quasi-periods (see Remark~\ref{rem:llb} below for comparison with~\cite{LLB26}).
+
+\begin{corollary}[Tate nome of a non-CM elliptic curve over $\Qbar$]\label{cor:tate-nome}
+Let $E/\Qbar$ be a non-CM elliptic curve in short Weierstrass form $y^2 = 4x^3 - g_2 x - g_3$ ($g_2, g_3 \in \Qbar$), with oriented period basis $(\omega_1, \omega_2)$ ($\tau = \omega_2/\omega_1 \in \HH$), quasi-periods $(\eta_1, \eta_2)$, and Tate nome $q = e^{2\pi i \tau}$. Then the five numbers
+\[
+q,\qquad \omega_1,\qquad \omega_2,\qquad \eta_1,\qquad \eta_2
+\]
+are algebraically independent over $\Qbar$. In particular, $q$ is transcendental over the four-dimensional period and quasi-period field $\Qbar(\omega_1, \omega_2, \eta_1, \eta_2)$.
+\end{corollary}
+
+\begin{proof}
+Since $g_2, g_3 \in \Qbar$ (so $j(E) \in \Qbar$), equation~\eqref{eq:main-periods} of Theorem~\ref{thm:main} gives $\trdeg_{\Qbar}\Qbar(q, \omega_1, \omega_2, \eta_1, \eta_2) \ge 5$, forcing all five generators to be algebraically independent over $\Qbar$.
+\end{proof}
+
+Dropping generators or rescaling by an arbitrary complex factor yields the one-point modular Schanuel conjecture, Nesterenko's five-number conjecture, and Sebbar's arbitrary-lattice bound.
+
+\begin{corollary}[One-point MSCD, Nesterenko's five-number conjecture, and Sebbar's lattice bound]\label{cor:eterovic-nesterenko-sebbar}
+For every non-CM point $\tau \in \HH$:
+\begin{enumerate}
+\item \emph{(One-point MSCD~\cite[Conjecture~3.2]{BE23}, \cite[Conjecture~2.3]{Ete25}; restated as \cite[Conjecture~6.4]{Seb26})}
+\[
+\trdeg_{\Qbar} \Qbar\bigl(\tau,\; j(\tau),\; j'(\tau),\; j''(\tau)\bigr) \ge 3.
+\]
+\item \emph{(Nesterenko's five-number conjecture~\cite[Ch.~3, \S1, Conjecture~1.11]{Nes01}, \cite[\S3.3, Conjecture~3.20]{Wal04})}
+\[
+\trdeg_{\Qbar} \Qbar\bigl(\tau,\; e^{2\pi i \tau},\; E_2(\tau),\; E_4(\tau),\; E_6(\tau)\bigr) \ge 4.
+\]
+\item \emph{(Sebbar's arbitrary-lattice conjecture~\cite[Conjecture~13.2, eq.~(13.3)]{Seb26})} For every complex lattice $\Lambda = \Z\omega_1 + \Z\omega_2$ with $\tau = \omega_2/\omega_1$ and quasi-periods $\eta_1, \eta_2$ (without requiring $g_2(\Lambda), g_3(\Lambda)$ to be algebraic over $\Q(j(\tau))$), the field $L_\Lambda := \Qbar(\tau, e^{2\pi i \tau}, j(\tau), \omega_1, \omega_2, \eta_1, \eta_2)$ satisfies
+\[
+\trdeg_{\Qbar} L_\Lambda \ge 4.
+\]
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+Parts~(1) and~(2) follow directly from~\eqref{eq:main-j} and~\eqref{eq:main-eisenstein} upon dropping the two generators $(q, \pi)$ and the single generator $\pi$, respectively. For~(3), let $\Lambda_\lambda = \Z\omega_1^{(0)} + \Z\omega_2^{(0)}$ be the period lattice of the Legendre model $E_\lambda$ from Section~\ref{sec:legendre}, so $\Lambda = \alpha \Lambda_\lambda$ for a single nonzero scalar $\alpha \in \C^\times$, with $\omega_i = \alpha \omega_i^{(0)}$ and $\eta_i = \alpha^{-1}\eta_i^{(0)}$. Adjoining $\alpha$ to $L_\Lambda$ produces a field containing $\Qbar(j(\tau), e^{2\pi i \tau}, \omega_1^{(0)}, \omega_2^{(0)}, \eta_1^{(0)}, \eta_2^{(0)})$, whose transcendence degree over $\Qbar$ is at least $5$ by~\eqref{eq:main-periods}. Since adjoining one element raises transcendence degree by at most $1$, we obtain $\trdeg_{\Qbar} L_\Lambda \ge 5 - 1 = 4$.
+\end{proof}
+
+Finally, combining Theorem~\ref{thm:main} with Chudnovsky's CM period theorem settles the transcendence and five-fold algebraic independence at every zero of Ramanujan's $E_2$ (upgrading~\cite[Theorem~6.5]{Seb26} to full five-fold independence), confirms sharpness in Corollary~\ref{cor:eterovic-nesterenko-sebbar}(3), and resolves Sebbar's conjecture on rational quasi-period ratios.
+
+\begin{corollary}[Zeros of $E_2$ and rational quasi-period ratios]\label{cor:e2-zeros}
+Let $\rho \in \HH$ be any zero of $E_2(\rho) = 0$. Then:
+\begin{enumerate}
+\item \emph{(\cite[Proposition~4.1]{Seb26})} $\rho$ is non-CM.
+\item The five numbers
+\[
+\rho,\qquad e^{2\pi i \rho},\qquad \pi,\qquad E_4(\rho),\qquad E_6(\rho)
+\]
+are algebraically independent over $\Qbar$; equivalently, the five numbers $\rho, e^{2\pi i \rho}, \pi, j(\rho), j'(\rho)$ are algebraically independent over $\Qbar$. In particular, every zero $\rho \in \HH$ of $E_2$ is transcendental, and for the normalized lattice $\Lambda_\rho = \Z + \Z\rho$ equality holds in Corollary~\ref{cor:eterovic-nesterenko-sebbar}(3), namely $\trdeg_{\Qbar} L_{\Lambda_\rho} = 4$.
+\item \emph{(Sebbar~\cite[Conjecture~3.2]{Seb26})} For every complex elliptic lattice $\Lambda = \Z\omega_1 + \Z\omega_2$ ($\tau = \omega_2/\omega_1 \in \HH$) whose quasi-periods satisfy a rational projective relation $[\eta_1 : \eta_2] \in \PP^1(\Q)$, the period ratio $\tau$ is transcendental.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+(1) Suppose for contradiction that $\rho \in \HH$ is imaginary quadratic, and choose a Weierstrass model $E/\Qbar$ ($g_2, g_3 \in \Qbar$) with oriented period basis $(\omega_1, \omega_2)$ satisfying $\omega_2/\omega_1 = \rho$. By Lemma~\ref{lem:field-equiv}(1) (valid for every oriented lattice, including CM lattices), $E_2(\rho) = 0$ implies $\eta_1 = \frac{\pi^2}{3\omega_1} E_2(\rho) = 0$. Let $A + B\rho + C\rho^2 = 0$ ($A, B, C \in \Z$, $A, C > 0$) be the primitive quadratic equation of $\rho$; the CM quasi-period relation~\cite[eq.~(3.5)]{BW25} reads $A\eta_1 - C\rho\eta_2 - \kappa\omega_2 = 0$ with $\kappa \in \Qbar$, which via $\rho\bar{\rho} = A/C$ gives $\eta_2 = \bar{\rho}\,\eta_1 + \kappa_0\,\omega_1 = \kappa_0\,\omega_1$ ($\kappa_0 := -\kappa/C \in \Qbar$). Legendre's identity~\eqref{eq:legendre-rel} then gives $\kappa_0\,\omega_1^2 = -2\pi i$, forcing $\kappa_0 \neq 0$ and $\pi \in \Qbar(\omega_1)$. This contradicts Chudnovsky's theorem~\cite{Chu76} ($\trdeg_{\Q}\Q(\pi, \omega_1) = 2$ at every CM point; see~\cite[Propositions~4.1, 4.3, and Theorem~8.1]{Seb26}, where non-CMness is deduced via Schneider's theorem). Thus $\rho$ is non-CM.
+
+(2) Since $\rho$ is non-CM and $E_2(\rho) = 0$, equation~\eqref{eq:main-eisenstein} immediately implies that $\trdeg_{\Qbar}\Qbar(\rho\cbr e^{2\pi i \rho}\cbr \pi\cbr E_4(\rho)\cbr E_6(\rho)) \ge 5$, proving algebraic independence of all five numbers. Because $\rho$ is non-CM, $j(\rho) \notin \{0, 1728\}$, so the denominator $6j(\rho)(j(\rho) - 1728)$ is nonzero; substituting $E_2(\rho) = 0$ into~\eqref{eq:D2j} and multiplying by $\theta^2$ (using $j' = \theta Dj$ and $j'' = \theta^2 D^2 j$, where $\theta^2$ cancels identically) gives
+\[
+j''(\rho) = \frac{7j(\rho) - 6912}{6j(\rho)(j(\rho) - 1728)}\, j'(\rho)^2 \in \Q\bigl(j(\rho), j'(\rho)\bigr).
+\]
+By Lemma~\ref{lem:field-equiv}(2), $\Qbar(\rho, e^{2\pi i \rho}, \pi, E_4(\rho), E_6(\rho)) = \Qbar(\rho, e^{2\pi i \rho}, \pi, j(\rho), j'(\rho))$, establishing algebraic independence of $\rho, e^{2\pi i \rho}, \pi, j(\rho), j'(\rho)$. In particular, $\rho$ is transcendental. For the normalized lattice $\Lambda_\rho = \Z + \Z\rho$, we have $\omega_1 = 1$, $\omega_2 = \rho$, $\eta_1 = 0$, and $\eta_2 = -2\pi i$, so $L_{\Lambda_\rho} = \Qbar(\rho, e^{2\pi i \rho}, j(\rho), \pi)$ has transcendence degree at most $4$ and hence exactly $4$ by Corollary~\ref{cor:eterovic-nesterenko-sebbar}(3), confirming sharpness.
+
+(3) Since $[\eta_1 : \eta_2] \in \PP^1(\Q)$, pick coprime integers $c_0, d_0 \in \Z$ with $d_0\eta_1 + c_0\eta_2 = 0$, and choose $a_0, b_0 \in \Z$ with $a_0 d_0 - b_0 c_0 = 1$ so that $g := \begin{pmatrix} a_0 & b_0 \\ c_0 & d_0 \end{pmatrix} \in \SL_2(\Z)$. Passing to the oriented $\Z$-basis $(\omega'_1, \omega'_2) := (d_0\omega_1 + c_0\omega_2,\; b_0\omega_1 + a_0\omega_2)$ of $\Lambda$ gives period ratio $\omega'_2/\omega'_1 = (a_0\tau + b_0)/(c_0\tau + d_0) = g\tau \in \HH$ and first quasi-period $\eta'_1 = d_0\eta_1 + c_0\eta_2 = 0$. By Lemma~\ref{lem:field-equiv}(1), $E_2(g\tau) = \frac{3\omega'_1\eta'_1}{\pi^2} = 0$, so $\rho := g\tau \in \HH$ is a zero of $E_2$ (recovering~\cite[Propositions~3.1 and~3.3]{Seb26}). Because fractional linear transformations in $\SL_2(\Z)$ preserve transcendence, part~(2) forces $\tau = g^{-1}\rho$ to be transcendental.
+\end{proof}
+
+\begin{remark}[Contemporaneous fixed-curve result]\label{rem:llb}
+In the December 2026 preprint~\cite{LLB26}, Long and Le~Blanc prove a relative exponential Schanuel theorem over period fields of algebraic varieties over $\Qbar$, building on~\cite{OAI-Mon26,OAI-MT26,OAI-Sch26}. Because $2\pi i \tau = (\eta_1\omega_2 - \eta_2\omega_1)\omega_2/\omega_1$ lies in the abelian period field of a fixed curve $E/\Qbar$, the abelian-period case of their relative exponential Schanuel theorem (together with~\cite{OAI-Mon26,OAI-MT26,OAI-Sch26} and Serre's open image theorem) likewise implies that the Tate nome $q = e^{2\pi i \omega_2/\omega_1}$ is transcendental over $\Qbar(\omega_1\cbr \omega_2\cbr \eta_1\cbr \eta_2)$ in Corollary~\ref{cor:tate-nome}. The four-fold algebraic independence of $(\omega_1, \omega_2, \eta_1, \eta_2)$ for non-CM $E/\Qbar$ already follows from~\cite[Theorem~7.3]{OAI-Mon26} and Serre's open image theorem (settling Grothendieck's period conjecture for $E$); Corollary~\ref{cor:tate-nome} supplies the fifth independence of the Tate nome $q$ directly as a specialization of Theorem~\ref{thm:main} without invoking~\cite{OAI-MT26} or~\cite[Theorems~1.1 and~1.5]{OAI-Sch26}, while Theorem~\ref{thm:main} and Corollaries~\ref{cor:alg-tau}, \ref{cor:alg-q}, \ref{cor:eterovic-nesterenko-sebbar}, and~\ref{cor:e2-zeros} treat arbitrary non-CM points $\tau \in \HH$ (including transcendental $j(\tau)$) beyond fixed algebraic period fields.
+\end{remark}
+
+\section{Discussion}\label{sec:discussion}
+
+Theorem~\ref{thm:main} advances beyond Nesterenko's 1996 lower bound $\trdeg \ge 3$ by exploiting the full five-dimensional arithmetic monodromy group $H = \GL_2 \ltimes_{\det} \Ga$ of the coupled elliptic-and-nome local system $H^1(E_\lambda) \oplus H^1(\Gm, \{1, q\})$. In the CM setting, the pure Mumford--Tate group shrinks from $\GL_2$ (dimension $4$) to a two-dimensional torus, reducing the coupled monodromy dimension from $5$ to $3$; accordingly, the CM quasi-period relation $\eta_2 = \bar{\tau}\eta_1 + \kappa_0\,\omega_1$ and Legendre's identity place $\eta_1, \eta_2, \omega_2, \log q$ inside $\Qbar(\pi, \omega_1)$, consistent with Nesterenko's sharp CM bound $\trdeg_{\Qbar}\Qbar(q, \pi, \omega_1) = 3$.
+
+Where does this fixed-group method stop? The single-point proof relies critically on the fact that the $2$-adic monodromy group $G_{2,k}$ on a single non-CM elliptic curve plus one non-torsion unit cannot drop below $H = \GL_2 \ltimes_{\det} \Ga$ on any late fine sheet $S_k$. For $n \ge 2$ Hecke-independent points $\tau_1, \dots, \tau_n \in \HH$ (that is, lying in pairwise distinct $\GL_2^+(\Q)$-orbits), however, the approximating algebraic varieties $Z_k$ can in principle acquire growing-degree isogenies between distinct fibers $E_{\lambda_i}$ and $E_{\lambda_j}$ as $k \to \infty$, so the arithmetic monodromy group can vary with $k$ and the fixed-$H$ jet count no longer applies directly. This natural boundary motivates two central open problems.
+
+First, extending our one-point bound to multiple Hecke-independent points---while accounting for any $\Q$-linear relations among $1, \tau_1, \dots, \tau_n$ that create multiplicative dependencies among the nomes $q_i = e^{2\pi i \tau_i}$---remains the overarching arithmetic challenge of the modular Schanuel framework~\cite[Conjecture~3.2]{BE23} and~\cite[Conjecture~2.3]{Ete25}:
+
+\begin{conjecture}[Multi-orbit modular Schanuel with derivatives]\label{conj:multi-orbit}
+Let $\tau_1, \dots, \tau_n \in \HH$ be non-CM points lying in pairwise distinct $\GL_2^+(\Q)$-orbits, with nomes $q_i = e^{2\pi i \tau_i}$, and set $r := \dim_{\Q}\bigl(\langle 1, \tau_1, \dots, \tau_n \rangle_{\Q}/\Q\bigr)$. Then
+\[
+\trdeg_{\Qbar} \Qbar\bigl(\tau_1, \dots, \tau_n,\; j(\tau_1), j'(\tau_1), j''(\tau_1), \dots, j(\tau_n), j'(\tau_n), j''(\tau_n)\bigr) \ge 3n,
+\]
+and adjoining $\pi$ together with $q_1, \dots, q_n$ raises the transcendence degree over $\Qbar$ to at least $3n + r + 1$ (in particular, to at least $4n + 1$ whenever $1, \tau_1, \dots, \tau_n$ are $\Q$-linearly independent).
+\end{conjecture}
+
+Second, although Corollary~\ref{cor:e2-zeros} settles transcendence and five-fold algebraic independence at each individual zero $\rho$ of $E_2$, the algebraic relations across distinct $\GL_2^+(\Q)$-orbits of zeros (points in the same $\GL_2^+(\Q)$-orbit being automatically algebraically dependent)---for instance, between the unique purely imaginary zero $\rho_{0/1} \in i\mathbb{R}_{>0}$ and the zeros in adjacent Ford circles~\cite{IJT14,WY14}---remain open beyond Sebbar's exclusion of nonintegral rational differences~\cite[Theorem~7.7, Corollary~7.8]{Seb26}:
+
+\begin{question}[Joint algebraic independence of distinct zeros of $E_2$]\label{oq:e2-zeros}
+Are pairwise $\GL_2^+(\Q)$-inequivalent zeros $\rho_1, \dots, \rho_n \in \HH$ of Ramanujan's weight-two Eisenstein series $E_2$ algebraically independent over $\Qbar$? Assuming $1, \rho_1, \dots, \rho_n$ are $\Q$-linearly independent (as implied by a positive answer to the first question), are the $4n + 1$ numbers $\pi$ and $\rho_i, e^{2\pi i \rho_i}, E_4(\rho_i), E_6(\rho_i)$ ($1 \le i \le n$) algebraically independent over $\Qbar$?
+\end{question}
+
+\section*{Acknowledgments}
+This work was done overwhelmingly by AI models, steered by the author in a continuous critical dialogue, variously with Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author stands behind every result and claim in this paper and assumes full responsibility for its correctness.
+
+\begin{thebibliography}{99}
+
+\bibitem{Asl26}
+V.~Aslanyan, \emph{Modular existential closedness}, preprint (Oct.\ 2026), \href{https://arxiv.org/abs/2610.35409}{arXiv:2610.35409v3}
+
+\bibitem{BDGP96}
+K.~Barr\'e-Sirieix, G.~Diaz, F.~Gramain, and G.~Philibert, \emph{Une preuve de la conjecture de Mahler--Manin}, Invent.\ Math.\ \textbf{124} (1996), 1--9.
+
+\bibitem{Ber02}
+C.~Bertolin, \emph{P\'eriodes de $1$-motifs et transcendance}, J.\ Number Theory \textbf{97} (2002), no.~2, 204--221.
+
+\bibitem{BW25}
+C.~Bertolin and M.~Waldschmidt, \emph{Variations on Schanuel's conjecture for elliptic and quasi-elliptic functions I: the split case}, Hardy--Ramanujan J.\ \textbf{48} (2025), part~A, 10--29.
+
+\bibitem{BE23}
+I.~A.~Broudy and S.~Eterovi\'c, \emph{Schanuel type conjectures and disjointness}, Ramanujan J.\ \textbf{62} (2023), no.~3, 781--795.
+
+\bibitem{Chu76}
+G.~V.~Chudnovsky, \emph{Algebraic independence of constants connected with the exponential and the elliptic functions}, Dokl.\ Akad.\ Nauk Ukrain.\ SSR Ser.\ A (1976), 698--701; see also \emph{Contributions to the Theory of Transcendental Numbers}, Math.\ Surveys Monogr., vol.~19, Amer.\ Math.\ Soc., Providence, RI, 1984.
+
+\bibitem{Del71}
+P.~Deligne, \emph{Th\'eorie de Hodge II}, Publ.\ Math.\ Inst.\ Hautes \'Etudes Sci.\ \textbf{40} (1971), 5--57.
+
+\bibitem{Del74}
+P.~Deligne, \emph{Th\'eorie de Hodge III}, Publ.\ Math.\ Inst.\ Hautes \'Etudes Sci.\ \textbf{44} (1974), 5--77.
+
+\bibitem{Dia00}
+G.~Diaz, \emph{Transcendance et ind\'ependance alg\'ebrique: liens entre les points de vue elliptique et modulaire}, Ramanujan J.\ \textbf{4} (2000), 157--199.
+
+\bibitem{EBS10}
+A.~El~Basraoui and A.~Sebbar, \emph{Zeros of the Eisenstein series $E_2$}, Proc.\ Amer.\ Math.\ Soc.\ \textbf{138} (2010), no.~7, 2289--2299.
+
+\bibitem{Ete25}
+S.~Eterovi\'c, \emph{Generic solutions of equations involving the modular $j$ function}, Math.\ Ann.\ \textbf{391} (2025), 6401--6449.
+
+\bibitem{Fon23}
+T.~J.~Fonseca, \emph{Higher Ramanujan Equations and Periods of Abelian Varieties}, Mem.\ Amer.\ Math.\ Soc.\ \textbf{281} (2023), no.~1391.
+
+\bibitem{Gel34}
+A.~O.~Gel'fond, \emph{Sur le septi\`eme probl\`eme de Hilbert}, Izv.\ Akad.\ Nauk SSSR (1934), 623--634.
+
+\bibitem{IJT14}
+\"O.~Imamo\u{g}lu, J.~Jermann, and \'A.~T\'oth, \emph{Estimates on the zeros of $E_2$}, Abh.\ Math.\ Semin.\ Univ.\ Hambg.\ \textbf{84} (2014), 123--138.
+
+\bibitem{LLB26}
+C.~D.~Long and A.-A.~Le~Blanc, \emph{A relative Schanuel theorem over fields of periods}, preprint (Dec.\ 2026), \href{https://hexagonmath.org/2612.01535}{hexagon:2612.01535v1}
+
+\bibitem{Nes96}
+Yu.~V.~Nesterenko, \emph{Modular functions and transcendence questions}, Sb.\ Math.\ \textbf{187} (1996), no.~9, 1319--1348.
+
+\bibitem{Nes01}
+Yu.~V.~Nesterenko, \emph{Algebraic independence for values of Ramanujan functions}, in \emph{Introduction to Algebraic Independence Theory} (Yu.~V.~Nesterenko and P.~Philippon, eds.), Lecture Notes in Math., vol.~1752, Springer, Berlin, 2001, 27--46.
+
+\bibitem{OAI-Mon26}
+OpenAI, \emph{Monodromy and algebraic relations among periods}, preprint (Dec.\ 2026), \href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Monodromy-and-algebraic-relations-among-periods-December-11-2026/paper.pdf}{github.com/openai/math (commit 0a7d702)}
+
+\bibitem{OAI-MT26}
+OpenAI, \emph{The Mumford--Tate conjecture for abelian varieties}, preprint (Dec.\ 2026), \href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/The-Mumford-Tate-conjecture-for-abelian-varieties-December-11-2026/paper.pdf}{github.com/openai/math (commit 0a7d702)}
+
+\bibitem{OAI-Sch26}
+OpenAI, \emph{Schanuel's conjecture}, preprint (Dec.\ 2026), \href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Schanuels-conjecture-December-11-2026/paper.pdf}{github.com/openai/math (commit 0a7d702)}
+
+\bibitem{Sch35}
+T.~Schneider, \emph{Transzendenzuntersuchungen periodischer Funktionen. I. Transzendenz von Potenzen}, J.\ Reine Angew.\ Math.\ \textbf{172} (1935), 65--69.
+
+\bibitem{Seb26}
+A.~Sebbar, \emph{Zeros of $E_2$, quasi-periods, and Schwarz maps}, preprint (Oct.\ 2026), \href{https://arxiv.org/abs/2610.30025}{arXiv:2610.30025v1}
+
+\bibitem{SK21}
+K.~Senthil~Kumar, \emph{Linear dependence of quasi-periods over the rationals}, C.\ R.\ Math.\ Acad.\ Sci.\ Paris \textbf{359} (2021), no.~4, 409--414.
+
+\bibitem{Ser72}
+J.-P.~Serre, \emph{Propri\'et\'es galoisiennes des points d'ordre fini des courbes elliptiques}, Invent.\ Math.\ \textbf{15} (1972), 259--331.
+
+\bibitem{Sti15}
+J.~Stix, \emph{On the birational section conjecture with local conditions}, Invent.\ Math.\ \textbf{199} (2015), no.~1, 239--265.
+
+\bibitem{Wal04}
+M.~Waldschmidt, \emph{Open Diophantine problems}, Moscow Math.\ J.\ \textbf{4} (2004), no.~1, 245--305.
+
+\bibitem{WY14}
+R.~Wood and M.~P.~Young, \emph{Zeros of the weight two Eisenstein series}, J.\ Number Theory \textbf{143} (2014), 320--333.
+
+\end{thebibliography}
+
+\end{document}
+
