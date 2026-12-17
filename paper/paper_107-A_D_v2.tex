@@ -57,6 +57,7 @@
 \newcommand{\Gm}{\mathbb{G}_m}
 \newcommand{\Ga}{\mathbb{G}_a}
 \newcommand{\cbr}{,\allowbreak\,}
+\newcommand{\chronitem}{\par\hangindent=1.05em\hangafter=1\noindent\makebox[1.05em][l]{\textbullet}}
 
 \title[Nesterenko's Four-of-Five Conjecture Is True, and Five of Six with $\pi$]{Nesterenko's (2001) Four-of-Five Conjecture Is True, and in Fact Five of Six with $\pi$}
 \author{Dave Goel}
@@ -69,13 +70,20 @@
 
 \begin{center}
 \vspace{-1.2\baselineskip}
-\footnotesize First version: December 12, 2026. This version: December 12, 2026.
+\footnotesize $\vphantom{1}$First version: December 12, 2026.\footnotemark[1]\quad This version: December 17, 2026.
 \end{center}
 \vspace{0.5\baselineskip}
 
 \begin{abstract}
-We prove Nesterenko's (2001) five-number conjecture, the one-point modular Schanuel conjecture with derivatives, and the transcendence of every zero of Ramanujan's weight-two Eisenstein series. Building on the December 2026 period-monodromy and Kummer-image preprints of OpenAI together with Serre's open image theorem and Legendre $\Gamma(2)$ monodromy, we show that for every non-CM point $\tau$ in the upper half-plane $\HH$ with nome $q = e^{2\pi i \tau}$, the field $\Qbar(q, \tau, \pi, E_2(\tau), E_4(\tau), E_6(\tau)) = \Qbar(q, \tau, \pi, j(\tau), j'(\tau), j''(\tau))$ has transcendence degree at least $5$ over $\Qbar$. This yields five-fold algebraic independence at every zero of $E_2$, every non-CM algebraic point $\tau$, and every algebraic nome $q$, and settles Sebbar's quasi-period ratio and sharp arbitrary-lattice conjectures. The proof operates entirely inside the single fixed five-dimensional group $\GL_2 \ltimes_{\det} \Ga$ via $2$-adic monodromy surjectivity and a uniform jet-filtration bound.
+We prove Nesterenko's (2001) five-number conjecture, the one-point modular Schanuel conjecture with derivatives, and the transcendence of every zero of Ramanujan's weight-two Eisenstein series. Building on the December 2026 period-monodromy and Kummer-image preprints of OpenAI together with Serre's open image theorem and Legendre $\Gamma(2)$ monodromy, we show that for every non-CM point $\tau$ in the upper half-plane $\HH$ with nome $q = e^{2\pi i \tau}$, the field $\Qbar(q, \tau, \pi, E_2(\tau), E_4(\tau), E_6(\tau)) = \Qbar(q, \tau, \pi, j(\tau), j'(\tau), j''(\tau))$ has transcendence degree at least $5$ over $\Qbar$. This yields five-fold algebraic independence at every zero of $E_2$, every non-CM algebraic point $\tau$, and every algebraic nome $q$, and settles Sebbar's quasi-period ratio and sharp arbitrary-lattice conjectures. The proof operates entirely inside the single fixed five-dimensional group $\GL_2 \ltimes_{\det} \Ga$ via $2$-adic monodromy surjectivity and a uniform jet-filtration bound. The algebraic and differential steps, and the deductions of the arithmetic corollaries from the main lower bound, are verified in Lean.\footnotemark[2]
 \end{abstract}
+\footnotetext[1]{\raggedright Public chronology (all times UTC):
+\chronitem 2026-12-13, 04:19 UTC --- v1 (GitHub, first public release): Full PDF and \LaTeX{} source posted publicly on GitHub (\url{https://github.com/david44hello/paper_nesterenko-five-number-conjecture-modular-schanuel}).
+\chronitem 2026-12-13, 04:55 UTC --- v1 (Zenodo / DataCite DOI): Registered \href{https://doi.org/10.5281/zenodo.25142725}{doi:10.5281/zenodo.25142725} (latest version at \href{https://doi.org/10.5281/zenodo.25142724}{doi:10.5281/zenodo.25142724}).
+\chronitem 2026-12-13, 04:56 UTC --- v1 (Hexagon Math): Submitted as \href{https://hexagonmath.org/2612.01582v1}{hexagon:2612.01582v1} (published live at 05:16 UTC the same day).
+\chronitem 2026-12-17, 22:55 UTC --- v2 with Lean 4 formalization (GitHub tag \texttt{v2}; Zenodo \href{https://doi.org/10.5281/zenodo.25355487}{doi:10.5281/zenodo.25355487}): Added verified Lean 4 formalization (\url{https://github.com/david44hello/paper_nesterenko-five-number-conjecture-modular-schanuel/tree/v2/lean}).}
+\footnotetext[2]{\raggedright Elementary steps of the proofs are formalized in Lean~4 (zero custom axioms; checked with \texttt{lake comparator} using \texttt{nanoda}~0.4.32; Lean source: \url{https://github.com/david44hello/paper_nesterenko-five-number-conjecture-modular-schanuel/tree/v2/lean}). Details: the algebraic and derivative steps of Lemma~\ref{lem:field-equiv} (given the lattice identities and pointwise nonvanishing of $E_4$ and $E_6$), Lemma~\ref{lem:surjection} (field-point form), the linear-map contradiction in Section~\ref{subsec:mean-order}, Step~4, and the conditional reductions for Theorem~\ref{thm:main} and Corollaries~\ref{cor:alg-tau}--\ref{cor:e2-zeros} are verified in Lean~4 from Lean's three standard axioms and explicit classical hypotheses (pointwise nonvanishing of $E_4$ and $E_6$, Gel'fond--Schneider, CM Weierstrass model existence, the Bertolin--Waldschmidt CM quasi-period relation, and Chudnovsky's CM period theorem). Theorem~\ref{thm:main}'s central lower bound remains unformalized in Lean.}
+\setcounter{footnote}{2}
 
 \section{Introduction}\label{sec:intro}
 
@@ -985,7 +993,7 @@ Are pairwise $\GL_2^+(\Q)$-inequivalent zeros $\rho_1, \dots, \rho_n \in \HH$ of
 \end{question}
 
 \section*{Acknowledgments}
-This work was done overwhelmingly by AI models, steered by the author in a continuous critical dialogue, variously with Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author stands behind every result and claim in this paper and assumes full responsibility for its correctness.
+This work was done overwhelmingly by AI models, under author's supervision and/or steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini.
 
 \begin{thebibliography}{99}
 
