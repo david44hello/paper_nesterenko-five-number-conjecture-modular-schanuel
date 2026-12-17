@@ -1,0 +1,63 @@
+claim_id	paper_ref	tex_lines	status	lean_declaration	notes
+NV1	Sec. 3 (non-vacuity)	368-378	PROVED	ModularSchanuel.nonvac_oriented_lattice	Witness Λ_τ = ℤ + ℤτ proves OrientedLattice τ is nonempty for every τ ∈ ℍ.
+NV2	Sec. 3 (non-vacuity)	350-367	PROVED GIVEN NonCMRegularity	ModularSchanuel.nonvac_legendre_model	Witness proves LegendreModel τ is nonempty for every τ ∈ ℍ with NonCMRegularity τ.
+S2	Sec. 2 (items 1-4)	326-344	not formalized		Summary of upstream Dec 2026 OpenAI preprint statements [OAI-Mon26, OAI-Sch26].
+C01a	Sec. 3 (inline)	348	PROVED	ModularSchanuel.sec3_E4_cube_sub_E6_sq_ne_zero	E₄(τ)³ - E₆(τ)² = 1728 Δ(τ) ≠ 0 for all τ ∈ ℍ (unconditional from Mathlib Δ ≠ 0).
+C01b	Sec. 3 (inline)	348	PROVED GIVEN NonCMRegularity	ModularSchanuel.sec3_nonCM_j_ne_zero_and_1728	j(τ) ∉ {0, 1728} from NonCMRegularity τ (E₄ ≠ 0, E₆ ≠ 0).
+C01c	Sec. 3 (analytic valence)	348	not formalized		Classical valence-formula deduction that non-CM τ ∈ ℍ satisfies E₄(τ) ≠ 0 and E₆(τ) ≠ 0 (j(τ) ∉ {0, 1728}).
+C02a	Sec. 3, eq. (5)	354-357	PROVED	ModularSchanuel.sec3_legendre_weierstrass_transform	Algebraic equivalence of Legendre curve and short Weierstrass curve.
+C02b	Sec. 3, eqs. (4),(6)	351-365	PROVED	ModularSchanuel.sec3_legendre_discriminant_and_j	Δ(λ) = 16 λ² (1 - λ)² and weierstrassJ(g₂(λ), g₃(λ)) = legendreJ(λ).
+C02c	Sec. 3 (inline)	366	PROVED GIVEN NonCMRegularity	ModularSchanuel.sec3_legendre_exclusions	Excluded λ values and nonvanishing of g₂(λ), g₃(λ), Δ(λ) for j(τ) ∉ {0, 1728}.
+C03	Sec. 3, eqs. (7)-(8)	369-378	PROVED	ModularSchanuel.sec3_period_matrix_det	det P_E = η₁ω₂ - η₂ω₁ = θ ≠ 0 (given Legendre's relation in OrientedLattice).
+C03a	Sec. 3 (analytic periods)	368-378,407	not formalized		Analytic Weierstrass period/quasi-period integrals, Legendre's relation eq. (7), and normalized-lattice Fourier formulas for g₂(Λ_τ), g₃(Λ_τ), η₁(Λ_τ).
+C04	Lemma 3.1(1), eq. (9)	385-390,407	PROVED	ModularSchanuel.lemma_3_1_part1	Homogeneity/algebraic step of Lemma 3.1(1) eq. (9) from the normalized-lattice Fourier fields of OrientedLattice.
+C05a	Lemma 3.1(2), eq. (11)	391,409-420	PROVED GIVEN NonCMRegularity	ModularSchanuel.lemma_3_1_part2_derivatives	Exact formulas for j', j'', Dj, D²j on Mathlib's actual E2, E₄, E₆ (given NonCMRegularity).
+C05b	Lemma 3.1(2)	421-426	PROVED GIVEN NonCMRegularity	ModularSchanuel.lemma_3_1_part2_rational_inversion	Rational inversion formulas for E₄, E₆, E₂ in terms of j, Dj, D²j (given NonCMRegularity).
+C05c	Lemma 3.1(2), eq. (10)	391-395,427	PROVED GIVEN NonCMRegularity	ModularSchanuel.lemma_3_1_part2_field_eq	Exact field equality Qbar(π, E₂, E₄, E₆) = Qbar(π, j, j', j'') (given NonCMRegularity).
+C06a	Lemma 3.1(3)	396-402,429	PROVED GIVEN NonCMRegularity	ModularSchanuel.lemma_3_1_part3_legendre	Identical algebraic closures and transcendence degrees for F₁, F₂, F₃ on a Legendre model.
+C06b	Lemma 3.1(3) (last sent.)	402-403,429-430	PROVED GIVEN NonCMRegularity	ModularSchanuel.lemma_3_1_part3_general_weierstrass	Identical algebraic closures and trdeg for general Weierstrass models with g₂, g₃ algebraic over Q(j(τ)).
+C07	Remark 3.2	432-434	PROVED GIVEN NonCMRegularity	ModularSchanuel.remark_3_2_arbitrary_scaling	Arbitrary lattice scaling lower bound with g₂, g₃ adjoined, including the ≥ 5 implication from Thm. 1.1.
+C08a	Sec. 4.1 (inline)	563-569	PROVED	ModularSchanuel.sec4_1_torus_action_hom	Multiplicative action of H = GL₂ ⋉_det Gₐ on V_tor.
+C08b	Sec. 4.1 (inline)	569-573	PROVED	ModularSchanuel.sec4_1_discrepancy_formula	Local discrepancy map Φ(w) = c(w)⁻¹ σ(w) = (P_E⁻¹ T, (z - log q)/θ).
+C08c	Sec. 4.1 (affine locus)	543-562,575-588	not formalized		Smooth affine Zariski locus W/K₀, étale coordinates, flat Betti local systems, and Deligne mixed Hodge weights of A_d (out-of-reach arithmetic geometry).
+C09a	Sec. 4.1, eq. (12)	584-587	PROVED	ModularSchanuel.sec4_1_Ad_finrank	Exact dimension N_d = dim_F A_d = choose(d + 5, 5).
+C09b	Sec. 4.1 (inline)	584	PROVED	ModularSchanuel.sec4_1_zero_defining_ideal	Zero defining ideal I_d = 0 on H(F) over any infinite field F.
+C09c	Sec. 4.1 (inline)	588	PROVED	ModularSchanuel.sec4_1_leftTranslate_evalAtOne	Left translation identity (e₀ ∘ L_g)(P) = P(g⁻¹).
+C09d	Sec. 4.3, Step 3(3)	683	PROVED	ModularSchanuel.sec4_3_orbit_dual_span_top	Orbit covectors {e₀ ∘ L_g : g ∈ Γ} for any Zariski-dense subgroup Γ ≤ H(F) span the full dual space A_d^∨.
+C10a	Lemma 4.1 (step)	604	PROVED	ModularSchanuel.lemma_4_1_sl2_perfect	SL₂(F) is perfect for every field F of characteristic 0.
+C10b	Lemma 4.1	594-605	PROVED	ModularSchanuel.lemma_4_1_surjection	Geometric/field-point surjection criterion for GL₂ ⋉_det Gₐ over any char-0 field F (proved for all subgroups G ≤ H(F); scheme descent over non-alg-closed F noted separately).
+C11	Sec. 4.2, Case 2A (core)	609-614	PROVED GIVEN Case2AInputs	ModularSchanuel.sec4_2_case_2A_conditional_contradiction	Conditional arithmetic contradiction for Case 2A: pr₁/pr₂ surjectivity + period-orbit lower bound 5 contradict trdeg ≤ 4 via Lemma 4.1.
+C11a	Sec. 4.2, Case 2A (geom.)	609-614	not proved yet		Arithmetic-geometric bridge for Case 2A: applying [Ser72], [OAI-Sch26 Lem. 3.1], and [OAI-Mon26 Thm. 7.3] to the dual cohomological system over Spec K₀.
+C12a	Prop. 4.2 (Case 1 step)	629	PROVED	ModularSchanuel.prop_4_2_unipotent_sl2_span	Powers of Legendre unipotents U₀, U₁ and spanning of sl₂(F) = ker(trace).
+C12b	Prop. 4.2 (Kummer step)	634	PROVED	ModularSchanuel.prop_4_2_q_not_root_of_unity	0 < |q_x| < 1 and q_k → q_x prevent q_k from being a root of unity for large k.
+C12c	Prop. 4.2 (surj. step)	619-637	PROVED GIVEN Prop42Projections	ModularSchanuel.prop_4_2_surjection_reduction	Conditional reduction of Prop. 4.2 via Lemma 4.1: eventual pr₁ and pr₂ surjectivity imply G_{2,k} = H eventually.
+C12d	Prop. 4.2 (monodromy)	619-637	not proved yet		Arithmetic-geometric monodromy derivation of pr₁(G_{2,k}) = GL₂ ([Sti15 Lem. 16] + cyclotomic det in Case 1; [Ser72] in Case 2B) and pr₂(G_{2,k}) = Gₘ ⋉ Gₐ ([OAI-Sch26 Lem. 3.1]).
+C13	Sec. 4.3, Step 1	643-654	PROVED	ModularSchanuel.sec4_3_step1_exponents	Existence of valid exponents (α, β₋, β₊) and integers (L₀, d) with L₀ d - L₀⁵ > C₀ d.
+C13a	Sec. 4.3, Step 2	656-670	not proved yet		Enlarged system U = A_d ⊕ A_d^T, algebraic Gauss-Manin connection, and Griffiths-transverse jet filtration F^j surjectivity ([OAI-Sch26 §5.1]).
+C13b	Sec. 4.3, Step 3 (geom.)	672-693	not proved yet		Fixed spreading, Deligne dormant frames, Nakayama modulo-2^m étale cover packets, and [OAI-Mon26 Thm. 6.1, Lem. 4.2, Prop. 7.1] yielding eq. (13).
+C15	Sec. 4.3, Step 3(3) (arith.)	687	PROVED	ModularSchanuel.sec4_3_step3_packet_exponents	Exact packet-degree and dyadic-exponent bounds for m = ⌊ε log₂ k⌋.
+C14a	Sec. 4.3, Step 4	700	PROVED	ModularSchanuel.sec4_3_step4_hockey_stick	Exact hockey-stick identity ∑_{j=1}^{n₀} choose(j + 3, 4) = choose(n₀ + 4, 5).
+C14b	Sec. 4.3, Step 4	698	PROVED	ModularSchanuel.sec4_3_step4_dim_mono	Jet-codimension monotonicity choose(j - 1 + d_W, d_W) ≤ choose(j + 3, 4) for d_W ≤ 4.
+C14c	Sec. 4.3, Step 4	704-707	PROVED	ModularSchanuel.sec4_3_step4_factor_bound	Exact factorwise ratio bound choose(L₀ d + 4, 5) / choose(d + 5, 5) ≤ L₀⁵.
+C14d	Sec. 4.3, Step 4 (rank)	696-699	PROVED	ModularSchanuel.sec4_3_step4_jet_kernel_codim	Rank-nullity kernel-dimension lower bound (equivalently codimension upper bound) for any linear jet map J : A_d →ₗ W under the stated dimension cap on W.
+C14e	Sec. 4.3, Step 4 (main)	695-712	PROVED	ModularSchanuel.sec4_3_step4_mean_order_contradiction	Mean-jet-order contradiction under d_W ≤ 4 for actual linear jet maps J k j and separate mean-order ceiling.
+T11	Theorem 1.1 (F₁ ≥ 5)	282-296,712	not proved yet		Full arithmetic-geometric derivation of trdeg_{Qbar} F₁ ≥ 5 combining the proved core with unformalized layers C08c, C11a, C12d, C13a, C13b.
+C16a	Theorem 1.1, eq. (1)	282-286	PROVED GIVEN NonCMRegularity, F1LowerBound	ModularSchanuel.theorem_1_1_eq1_of_F1	Conditional reduction: trdeg_{Qbar} F₁ ≥ 5 implies eq. (1) (trdeg_{Qbar} Qbar(q, τ, π, E₂, E₄, E₆) ≥ 5).
+C16b	Theorem 1.1, eq. (2)	287-290	PROVED GIVEN NonCMRegularity, F1LowerBound	ModularSchanuel.theorem_1_1_eq2_of_F1	Conditional reduction: trdeg_{Qbar} F₁ ≥ 5 implies eq. (2) (trdeg_{Qbar} Qbar(q, τ, π, j, j', j'') ≥ 5).
+C16c	Theorem 1.1, eq. (3)	291-296	PROVED GIVEN NonCMRegularity, F1LowerBound	ModularSchanuel.theorem_1_1_eq3_of_F1	Conditional reduction: trdeg_{Qbar} F₁ ≥ 5 implies eq. (3) for any short Weierstrass model with g₂, g₃ algebraic over Q(j(τ)).
+C17a	Corollary 5.1 (indep.)	870-875,879	PROVED GIVEN NonCMRegularity, Theorem11Eq1	ModularSchanuel.cor_5_1_alg_tau	Conditional implication from Thm. 1.1: five-fold algebraic independence at non-CM algebraic τ.
+C17b	Corollary 5.1 (ratio)	875-880	PROVED GIVEN NonCMRegularity, Theorem11Eq1	ModularSchanuel.cor_5_1_quasi_period_ratio	Conditional implication from Thm. 1.1: transcendence of π E₂(τ) and η₂/η₁ (Sebbar Conj. 12.1).
+C18a	Corollary 5.2 (non-CM)	893	PROVED GIVEN GelfondSchneiderHyp	ModularSchanuel.cor_5_2_alg_q_nonCM	Algebraic nome q forces τ non-CM (given source-level GelfondSchneiderHyp [Gel34, Sch35]).
+C18b	Corollary 5.2	884-894	PROVED GIVEN GelfondSchneiderHyp, NonCMRegularity, Theorem11Eq1	ModularSchanuel.cor_5_2_alg_q	Conditional implication from Thm. 1.1 + source-level GelfondSchneiderHyp: five-fold independence for algebraic nome q.
+C19	Corollary 5.3	898-908	PROVED GIVEN NonCMRegularity, Theorem11Eq1	ModularSchanuel.cor_5_3_tate_nome	Conditional implication from Thm. 1.1: five-fold independence of (q, ω₁, ω₂, η₁, η₂) and transcendence of Tate nome q for non-CM E/Qbar.
+C20a	Corollary 5.4(1)	915-918,931	PROVED GIVEN NonCMRegularity, Theorem11Eq1	ModularSchanuel.cor_5_4_part1_mscd	Conditional implication from Thm. 1.1: one-point MSCD trdeg ≥ 3.
+C20b	Corollary 5.4(2)	919-922,931	PROVED GIVEN Theorem11Eq1	ModularSchanuel.cor_5_4_part2_nesterenko_five	Conditional implication from Thm. 1.1: Nesterenko's (2001) five-number conjecture trdeg ≥ 4.
+C20c	Corollary 5.4(3)	923-926,931-932	PROVED GIVEN NonCMRegularity, Theorem11Eq1	ModularSchanuel.cor_5_4_part3_sebbar_arbitrary_lattice	Conditional implication from Thm. 1.1: Sebbar's arbitrary-lattice conjecture trdeg ≥ 4.
+C21a	Corollary 5.5(1)	939,950	PROVED GIVEN ExistsQbarModelOfCM, BW25CMQuasiPeriodHyp, ChudnovskyPeriodHyp	ModularSchanuel.cor_5_5_part1_e2_zero_nonCM	Every zero ρ of E₂ is non-CM (given separate source-level ExistsQbarModelOfCM, BW25CMQuasiPeriodHyp, ChudnovskyPeriodHyp).
+C21b	Corollary 5.5(2)	940-944,952-956	PROVED GIVEN ExistsQbarModelOfCM, BW25CMQuasiPeriodHyp, ChudnovskyPeriodHyp, NonCMRegularity, Theorem11Eq1	ModularSchanuel.cor_5_5_part2_e2_zero_indep_and_sharpness	Conditional implication from Thm. 1.1 + Part 1: five-fold independence at E₂-zeros, transcendence of ρ, and exact sharpness trdeg = 4 for Λ_ρ.
+C21c	Corollary 5.5(3)	945,958	PROVED GIVEN ExistsQbarModelOfCM, BW25CMQuasiPeriodHyp, ChudnovskyPeriodHyp, NonCMRegularity, Theorem11Eq1	ModularSchanuel.cor_5_5_part3_rational_quasi_period_ratio	Conditional implication from Thm. 1.1 + Part 1: transcendence of τ whenever [η₁ : η₂] ∈ P¹(Q) (Sebbar Conj. 3.2; SL₂(ℤ) reduction via Mathlib E2_slash_action).
+F1T1	Figs. 1-3 & Table 1	96-275,440-541,718-866	not formalized		Expository summary figures/table and cited numerical approximations of E₂-zeros [IJT14, WY14].
+R56	Remark 5.6	961-963	not formalized		Historical comparison remark with contemporaneous preprint [LLB26].
+S6	Sec. 6 Discussion	965-971	not formalized		Expository discussion of CM specialization and multi-point isogeny boundary.
+OQ1	Conjecture 6.1	973-979	not formalized		Explicitly open multi-orbit modular Schanuel conjecture.
+OQ2	Open Question 6.2	983-985	not formalized		Explicitly open question on joint algebraic independence of distinct E₂-zeros.
