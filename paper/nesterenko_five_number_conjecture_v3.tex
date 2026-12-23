@@ -64,25 +64,30 @@
 \subjclass[2020]{Primary 11J85; Secondary 11J91, 11F03, 14D07}
 \keywords{Nesterenko's five-number conjecture, modular Schanuel conjecture, Eisenstein series, zeros of $E_2$, algebraic independence, period monodromy}
 
+\usepackage{xurl}
+\dimen\footins=9.2in
 \begin{document}
 
 \maketitle
 
 \begin{center}
-\vspace{-1.2\baselineskip}
-\footnotesize $\vphantom{1}$First version: December 12, 2026.\footnotemark[1]\quad This version: December 17, 2026.
+\vspace{-1.6\baselineskip}
+\footnotesize \href{https://doi.org/10.5281/zenodo.25142725}{December 12, 2026}\footnotemark[1] \textperiodcentered{} \href{https://mathpreprints.org/BUQNL.LMNEU}{mathpreprints.org/BUQNL.LMNEU}
 \end{center}
-\vspace{0.5\baselineskip}
+\vspace{0.15\baselineskip}
 
 \begin{abstract}
-We prove Nesterenko's (2001) five-number conjecture, the one-point modular Schanuel conjecture with derivatives, and the transcendence of every zero of Ramanujan's weight-two Eisenstein series. Building on the December 2026 period-monodromy and Kummer-image preprints of OpenAI together with Serre's open image theorem and Legendre $\Gamma(2)$ monodromy, we show that for every non-CM point $\tau$ in the upper half-plane $\HH$ with nome $q = e^{2\pi i \tau}$, the field $\Qbar(q, \tau, \pi, E_2(\tau), E_4(\tau), E_6(\tau)) = \Qbar(q, \tau, \pi, j(\tau), j'(\tau), j''(\tau))$ has transcendence degree at least $5$ over $\Qbar$. This yields five-fold algebraic independence at every zero of $E_2$, every non-CM algebraic point $\tau$, and every algebraic nome $q$, and settles Sebbar's quasi-period ratio and sharp arbitrary-lattice conjectures. The proof operates entirely inside the single fixed five-dimensional group $\GL_2 \ltimes_{\det} \Ga$ via $2$-adic monodromy surjectivity and a uniform jet-filtration bound. The algebraic and differential steps, and the deductions of the arithmetic corollaries from the main lower bound, are verified in Lean.\footnotemark[2]
+We prove Nesterenko's (2001) five-number conjecture, the one-point modular Schanuel conjecture with derivatives, and the transcendence of every zero of Ramanujan's weight-two Eisenstein series. Building on the December 2026 period-monodromy and Kummer-image preprints of OpenAI together with Serre's open image theorem and Legendre $\Gamma(2)$ monodromy, we show that for every non-CM point $\tau$ in the upper half-plane $\HH$ with nome $q = e^{2\pi i \tau}$, the field $\Qbar(q, \tau, \pi, E_2(\tau), E_4(\tau), E_6(\tau)) = \Qbar(q, \tau, \pi, j(\tau), j'(\tau), j''(\tau))$ has transcendence degree at least $5$ over $\Qbar$. This yields five-fold algebraic independence at every zero of $E_2$, every non-CM algebraic point $\tau$, and every algebraic nome $q$, and settles Sebbar's quasi-period ratio and sharp arbitrary-lattice conjectures. The proof operates entirely inside the single fixed five-dimensional group $\GL_2 \ltimes_{\det} \Ga$ via $2$-adic monodromy surjectivity and a uniform jet-filtration bound.\footnotemark[2]
 \end{abstract}
-\footnotetext[1]{\raggedright Public chronology (all times UTC):
-\chronitem 2026-12-13, 04:19 UTC --- v1 (GitHub, first public release): Full PDF and \LaTeX{} source posted publicly on GitHub (\url{https://github.com/david44hello/paper_nesterenko-five-number-conjecture-modular-schanuel}).
-\chronitem 2026-12-13, 04:55 UTC --- v1 (Zenodo / DataCite DOI): Registered \href{https://doi.org/10.5281/zenodo.25142725}{doi:10.5281/zenodo.25142725} (latest version at \href{https://doi.org/10.5281/zenodo.25142724}{doi:10.5281/zenodo.25142724}).
-\chronitem 2026-12-13, 04:56 UTC --- v1 (Hexagon Math): Submitted as \href{https://hexagonmath.org/2612.01582v1}{hexagon:2612.01582v1} (published live at 05:16 UTC the same day).
-\chronitem 2026-12-17, 22:55 UTC --- v2 with Lean 4 formalization (GitHub tag \texttt{v2}; Zenodo \href{https://doi.org/10.5281/zenodo.25355487}{doi:10.5281/zenodo.25355487}): Added verified Lean 4 formalization (\url{https://github.com/david44hello/paper_nesterenko-five-number-conjecture-modular-schanuel/tree/v2/lean}).}
-\footnotetext[2]{\raggedright Elementary steps of the proofs are formalized in Lean~4 (zero custom axioms; checked with \texttt{lake comparator} using \texttt{nanoda}~0.4.32; Lean source: \url{https://github.com/david44hello/paper_nesterenko-five-number-conjecture-modular-schanuel/tree/v2/lean}). Details: the algebraic and derivative steps of Lemma~\ref{lem:field-equiv} (given the lattice identities and pointwise nonvanishing of $E_4$ and $E_6$), Lemma~\ref{lem:surjection} (field-point form), the linear-map contradiction in Section~\ref{subsec:mean-order}, Step~4, and the conditional reductions for Theorem~\ref{thm:main} and Corollaries~\ref{cor:alg-tau}--\ref{cor:e2-zeros} are verified in Lean~4 from Lean's three standard axioms and explicit classical hypotheses (pointwise nonvanishing of $E_4$ and $E_6$, Gel'fond--Schneider, CM Weierstrass model existence, the Bertolin--Waldschmidt CM quasi-period relation, and Chudnovsky's CM period theorem). Theorem~\ref{thm:main}'s central lower bound remains unformalized in Lean.}
+{\renewcommand{\footnotesize}{\fontsize{6.9}{7.9}\selectfont}
+\footnotetext[1]{\raggedright Public chronology (UTC; \href{https://github.com/david44hello/paper_nesterenko-five-number-conjecture-modular-schanuel/tree/main/timestamps}{timestamp proofs} on GitHub):
+\leftmargini=2\labelsep\begin{itemize}\raggedright
+\item \textbf{2026-12-13, 04:55 UTC} --- v1: \href{https://doi.org/10.5281/zenodo.25142725}{doi:10.5281/zenodo.25142725} (latest \href{https://doi.org/10.5281/zenodo.25142724}{25142724}) $\cdot$ \href{https://github.com/david44hello/paper_nesterenko-five-number-conjecture-modular-schanuel/tree/v1}{GitHub v1} $\cdot$ \href{https://hexagonmath.org/2612.01582}{Hexagon 2612.01582}
+\item \textbf{2026-12-17, 22:55 UTC} --- v2: \href{https://doi.org/10.5281/zenodo.25355487}{doi:10.5281/zenodo.25355487} $\cdot$ \href{https://github.com/david44hello/paper_nesterenko-five-number-conjecture-modular-schanuel/tree/v2}{GitHub v2}
+\item \textbf{2026-12-23, 09:10 UTC} --- v3: \href{https://doi.org/10.5281/zenodo.25558619}{doi:10.5281/zenodo.25558619} $\cdot$ \href{https://github.com/david44hello/paper_nesterenko-five-number-conjecture-modular-schanuel/tree/v3}{GitHub v3}
+\end{itemize}}
+\footnotetext[2]{\raggedright Lean~4 source: \url{https://github.com/david44hello/paper_nesterenko-five-number-conjecture-modular-schanuel/tree/v2/lean} (checked with \texttt{lake comparator} using \texttt{nanoda}~0.4.32). 23 of 48 checked statements are proved unconditionally (oriented-lattice non-vacuity, discriminant nonvanishing, Legendre--Weierstrass identities, the determinant and homogeneity steps of~Section~3 and~Lemma~3.1 part~1 for an oriented-lattice tuple, Section~4.1 group, discrepancy, dimension, zero-ideal, and translation steps, Lemma~4.1 in field-point form over characteristic zero, Proposition~4.2 unipotent-span and non-root-of-unity steps, and the combinatorics and linear-algebraic jet contradiction of~Section~4.3), and 25 (Legendre-model non-vacuity, the remaining Section~3 and~Lemma~3.1 parts~2--3 and~Remark~3.2 equivalences, the conditional Case~2A and~Proposition~4.2 surjection steps of~Section~4.2, the three equivalent forms of~Theorem~1.1, and~Corollaries~5.1--5.5) are proved from pointwise nonvanishing of~$E_4$ and~$E_6$ in~NonCMRegularity, the Section~4.2 monodromy and period-orbit hypotheses, the central transcendence-degree lower bound of~Theorem~1.1, and the classical inputs of~Gel'fond--Schneider~\cite{Gel34,Sch35}, CM Weierstrass model existence~\cite{Seb26}, Bertolin--Waldschmidt~\cite{BW25}, and~Chudnovsky~\cite{Chu76}, passed as theorem inputs (not formalized in Lean, and not custom Lean axioms). The analytic Weierstrass integral derivations of~Section~3, the arithmetic-geometric and monodromy derivations of~Section~4 yielding the central lower bound of~Theorem~1.1, and the unconditional statements of~Theorem~1.1 and~Corollaries~5.1--5.5 are not formalized as stated.}
+}
 \setcounter{footnote}{2}
 
 \section{Introduction}\label{sec:intro}
@@ -94,12 +99,6 @@ E_4(\tau) &= 1 + 240\sum_{n=1}^{\infty} \sigma_3(n) q^n, &
 E_6(\tau) &= 1 - 504\sum_{n=1}^{\infty} \sigma_5(n) q^n
 \end{align*}
 are the normalized Eisenstein series of weights $2$, $4$, and $6$ (Ramanujan's $P, Q, R$). In the same year, Barr\'e-Sirieix, Diaz, Gramain, and Philibert~\cite{BDGP96} settled the Mahler--Manin conjecture by proving that the modular invariant $j(\tau) = 1728 E_4(\tau)^3 / (E_4(\tau)^3 - E_6(\tau)^2)$ (viewed as a function of $q = e^{2\pi i\tau}$) is transcendental whenever $q \in \Qbar$ satisfies $0 < |q| < 1$. Nesterenko's lower bound of $3$ is sharp at every complex multiplication (CM) point $\tau$ (that is, every imaginary quadratic $\tau \in \HH$), where $j(\tau)$ is algebraic and the associated elliptic curve has a two-dimensional Mumford--Tate group.
-
-Five years later, in his 2001 monograph contribution~\cite[Ch.~3, \S1, Conjecture~1.11]{Nes01}---highlighted in Waldschmidt's \emph{Open Diophantine Problems}~\cite[\S3.3, Conjecture~3.20]{Wal04}---Nesterenko conjectured that for every non-CM point $\tau \in \HH$, adjoining $\tau$ gives an enlarged field of transcendence degree over $\Q$ (equivalently over $\Qbar$) at least $4$:
-\[
-\trdeg_{\Qbar} \Qbar\bigl(\tau,\; q,\; E_2(\tau),\; E_4(\tau),\; E_6(\tau)\bigr) \ge 4.
-\]
-Two closely intertwined problems emerged alongside Nesterenko's conjecture. On the differential-modular side, Broudy and Eterovi\'c~\cite[Conjecture~3.2]{BE23} and Eterovi\'c~\cite[Conjecture~2.3]{Ete25} formulated the Modular Schanuel Conjecture with Derivatives (MSCD), whose one-point case predicts $\trdeg_{\Qbar}\Qbar(\tau\cbr j(\tau)\cbr j'(\tau)\cbr j''(\tau)) \ge 3$ for every non-CM $\tau \in \HH$, strengthening earlier modularity predictions discussed by Diaz~\cite{Dia00} and Waldschmidt~\cite[\S3.3]{Wal04} (see also Aslanyan~\cite{Asl26}, who proved modular existential closedness while treating modular Schanuel as open).
 
 \begin{figure}[!p]
 \centering
@@ -281,6 +280,12 @@ Transcendence of any zero $\rho$ of $E_2$ and transcendence of $\tau$ for $[\eta
 \bottomrule
 \end{tabular}
 \end{figure}
+
+Five years later, in his 2001 monograph contribution~\cite[Ch.~3, \S1, Conjecture~1.11]{Nes01}---highlighted in Waldschmidt's \emph{Open Diophantine Problems}~\cite[\S3.3, Conjecture~3.20]{Wal04}---Nesterenko conjectured that for every non-CM point $\tau \in \HH$, adjoining $\tau$ gives an enlarged field of transcendence degree over $\Q$ (equivalently over $\Qbar$) at least $4$:
+\[
+\trdeg_{\Qbar} \Qbar\bigl(\tau,\; q,\; E_2(\tau),\; E_4(\tau),\; E_6(\tau)\bigr) \ge 4.
+\]
+Two closely intertwined problems emerged alongside Nesterenko's conjecture. On the differential-modular side, Broudy and Eterovi\'c~\cite[Conjecture~3.2]{BE23} and Eterovi\'c~\cite[Conjecture~2.3]{Ete25} formulated the Modular Schanuel Conjecture with Derivatives (MSCD), whose one-point case predicts $\trdeg_{\Qbar}\Qbar(\tau\cbr j(\tau)\cbr j'(\tau)\cbr j''(\tau)) \ge 3$ for every non-CM $\tau \in \HH$, strengthening earlier modularity predictions discussed by Diaz~\cite{Dia00} and Waldschmidt~\cite[\S3.3]{Wal04} (see also Aslanyan~\cite{Asl26}, who proved modular existential closedness while treating modular Schanuel as open).
 
 On the quasi-modular side, although Ramanujan's weight-two Eisenstein series $E_2$ has infinitely many $\SL_2(\Z)$-inequivalent zeros in $\HH$---precisely one simple zero inside each Ford circle and none in the standard fundamental domain~\cite{EBS10} (see~\cite[Theorem~1.1]{IJT14} and~\cite[Theorem~3.1]{WY14})---even the transcendence of a single zero $\rho$ of $E_2$ remained open. For an oriented lattice $\Lambda = \Z\omega_1 + \Z\omega_2$ with period ratio $\tau = \omega_2/\omega_1 \in \HH$ and Weierstrass quasi-periods $(\eta_1, \eta_2)$, Sebbar~\cite{Seb26} showed that transcendence of every $E_2$-zero is equivalent to the assertion that no algebraic $\tau \in \Qbar \cap \HH$ admits a rational quasi-period ratio $[\eta_1 : \eta_2] \in \PP^1(\Q)$ (\cite[Conjecture~3.2]{Seb26}; cf.~\cite{SK21}). Sebbar also showed that for a hypothetical algebraic non-CM $\tau \in \Qbar \cap \HH$ with finite algebraic quasi-period ratio $\eta_2/\eta_1 \in \Qbar$ (in particular, a hypothetical algebraic zero of $E_2$ after an $\SL_2(\Z)$-basis change), for the natural analytic-subgroup homomorphism into $\Ga^2 \times E$, the required numerical inequality $4 \ge 12$ in Waldschmidt's criterion fails (\cite[\S14, Proposition~14.1]{Seb26}); he further formulated the algebraic quasi-period ratio conjecture $[\eta_1 : \eta_2] \notin \PP^1(\Qbar)$ for non-CM $\tau \in \Qbar \cap \HH$ (\cite[Conjecture~12.1]{Seb26}) and the sharp arbitrary-lattice bound $\trdeg_{\Qbar}\Qbar(\tau\cbr q\cbr j(\tau)\cbr \omega_1\cbr \omega_2\cbr \eta_1\cbr \eta_2) \ge 4$ (\cite[Conjecture~13.2]{Seb26}; cf.~\cite{Dia00,Fon23}).
 
@@ -993,7 +998,7 @@ Are pairwise $\GL_2^+(\Q)$-inequivalent zeros $\rho_1, \dots, \rho_n \in \HH$ of
 \end{question}
 
 \section*{Acknowledgments}
-This work was done overwhelmingly by AI models, under author's supervision and/or steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini.
+This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author assumes full responsibility for the correctness of this manuscript.
 
 \begin{thebibliography}{99}
 
